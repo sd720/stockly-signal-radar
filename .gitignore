@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+frontend/node_modules/
+data/runs/run_*.json
+data/runs/seen_docs.json
+data/runs/latest_scan.json
+data/cache/

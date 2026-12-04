@@ -1,0 +1,53 @@
+# Scoring & Tier Ranking Rules for Stockly Signal Radar
+# Transparent, explainable weights and tier thresholds.
+
+strength_weights:
+  "Very high": 5.0
+  "High": 4.0
+  "Medium-high": 3.0
+  "Conditional": 1.0
+  "Low": 0.5
+
+match_type_multipliers:
+  direct: 1.0
+  indirect: 0.90
+
+# Recency decay based on days since published_at
+recency_brackets:
+  - max_days: 30
+    multiplier: 1.00
+    label: "<= 30d"
+  - max_days: 90
+    multiplier: 0.85
+    label: "31-90d"
+  - max_days: 180
+    multiplier: 0.65
+    label: "91-180d"
+  - max_days: 365
+    multiplier: 0.45
+    label: "181-365d"
+  - max_days: 99999
+    multiplier: 0.30
+    label: "> 365d"
+
+# Diminishing returns when the exact same signal_id appears multiple times at one company
+repeat_signal_decay: 0.35
+
+# Breadth bonus: rewards distinct signals over one signal repeated
+# breadth_bonus = distinct_signal_bonus * max(0, distinct_signals - 1)
+distinct_signal_bonus: 2.2
+
+# Source diversity bonus: rewards confirmation across distinct source types (e.g. job_posting + sec_filing)
+# source_diversity_bonus = diversity_multiplier * max(0, distinct_source_types - 1)
+diversity_multiplier: 2.5
+
+# Cross-source confirmation bonus: extra boost when the SAME signal_id is confirmed by >=2 source types
+same_signal_multi_source_bonus: 1.5
+
+# Tier thresholds
+tiers:
+  hot_min_score: 12.0
+  hot_min_strong_signals: 1   # Must have >= 1 Very high or High signal
+  warm_min_score: 5.5
+  # Hard rule: companies with ONLY Conditional or Low signals can NEVER reach Hot (capped at Watch)
+  cap_conditional_low_only_to_tier: "Watch"

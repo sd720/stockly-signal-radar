@@ -1,0 +1,269 @@
+# Public Source Connectors & Curated Target Boards
+# All connectors use official public APIs or public RSS feeds (no login/gated scraping).
+
+greenhouse:
+  enabled: true
+  rate_limit_rps: 4.0
+  # Curated US manufacturing / hardware companies using Greenhouse public boards API
+  boards:
+    - slug: "rocketlab"
+      company: "Rocket Lab"
+      domain: "rocketlabusa.com"
+      naics: "336414"
+      employees: 2100
+      location: "Long Beach, CA"
+    - slug: "formlabs"
+      company: "Formlabs"
+      domain: "formlabs.com"
+      naics: "333249"
+      employees: 850
+      location: "Somerville, MA"
+    - slug: "redwoodmaterials"
+      company: "Redwood Materials"
+      domain: "redwoodmaterials.com"
+      naics: "335910"
+      employees: 1100
+      location: "Carson City, NV"
+    - slug: "relativity"
+      company: "Relativity Space"
+      domain: "relativityspace.com"
+      naics: "336414"
+      employees: 1200
+      location: "Long Beach, CA"
+    - slug: "divergent"
+      company: "Divergent Technologies"
+      domain: "divergent3d.com"
+      naics: "336390"
+      employees: 450
+      location: "Torrance, CA"
+    - slug: "vast"
+      company: "Vast Space"
+      domain: "vastspace.com"
+      naics: "336414"
+      employees: 650
+      location: "Long Beach, CA"
+    - slug: "figureai"
+      company: "Figure AI"
+      domain: "figure.ai"
+      naics: "333999"
+      employees: 500
+      location: "San Jose, CA"
+    - slug: "apptronik"
+      company: "Apptronik"
+      domain: "apptronik.com"
+      naics: "333999"
+      employees: 320
+      location: "Austin, TX"
+    - slug: "agilityrobotics"
+      company: "Agility Robotics"
+      domain: "agilityrobotics.com"
+      naics: "333999"
+      employees: 350
+      location: "Salem, OR"
+    - slug: "astranis"
+      company: "Astranis"
+      domain: "astranis.com"
+      naics: "334220"
+      employees: 450
+      location: "San Francisco, CA"
+    - slug: "verkada"
+      company: "Verkada"
+      domain: "verkada.com"
+      naics: "334290"
+      employees: 2200
+      location: "San Mateo, CA"
+    - slug: "lucidmotors"
+      company: "Lucid Motors"
+      domain: "lucidmotors.com"
+      naics: "336110"
+      employees: 4800
+      location: "Newark, CA"
+    - slug: "astspacemobile"
+      company: "AST SpaceMobile"
+      domain: "ast-science.com"
+      naics: "334220"
+      employees: 600
+      location: "Midland, TX"
+    - slug: "oklo"
+      company: "Oklo"
+      domain: "oklo.com"
+      naics: "333611"
+      employees: 220
+      location: "Santa Clara, CA"
+    - slug: "andurilindustries"
+      company: "Anduril Industries"
+      domain: "anduril.com"
+      naics: "336411"
+      employees: 4200
+      location: "Costa Mesa, CA"
+    - slug: "samsara"
+      company: "Samsara"
+      domain: "samsara.com"
+      naics: "334513"
+      employees: 3100
+      location: "San Francisco, CA"
+    - slug: "chargepoint"
+      company: "ChargePoint"
+      domain: "chargepoint.com"
+      naics: "335311"
+      employees: 1400
+      location: "Campbell, CA"
+    - slug: "markforged"
+      company: "Markforged"
+      domain: "markforged.com"
+      naics: "333249"
+      employees: 450
+      location: "Waltham, MA"
+    - slug: "solidpower"
+      company: "Solid Power"
+      domain: "solidpowerbattery.com"
+      naics: "335910"
+      employees: 300
+      location: "Louisville, CO"
+    - slug: "peloton"
+      company: "Peloton"
+      domain: "onepeloton.com"
+      naics: "339920"
+      employees: 2800
+      location: "New York, NY"
+    - slug: "epirus"
+      company: "Epirus"
+      domain: "epirusinc.com"
+      naics: "334511"
+      employees: 320
+      location: "Torrance, CA"
+    - slug: "machindustries"
+      company: "Mach Industries"
+      domain: "machindustries.com"
+      naics: "336411"
+      employees: 250
+      location: "Huntington Beach, CA"
+    - slug: "chaosindustries"
+      company: "CHAOS Industries"
+      domain: "chaosindustries.io"
+      naics: "334511"
+      employees: 300
+      location: "Los Angeles, CA"
+
+ashby:
+  enabled: true
+  rate_limit_rps: 4.0
+  boards:
+    - slug: "skydio"
+      company: "Skydio"
+      domain: "skydio.com"
+      naics: "336411"
+      employees: 850
+      location: "San Mateo, CA"
+    - slug: "formenergy"
+      company: "Form Energy"
+      domain: "formenergy.com"
+      naics: "335910"
+      employees: 750
+      location: "Somerville, MA"
+    - slug: "shield"
+      company: "Shield AI"
+      domain: "shield.ai"
+      naics: "336411"
+      employees: 1100
+      location: "San Diego, CA"
+    - slug: "antares"
+      company: "Antares Nuclear"
+      domain: "antaresindustries.com"
+      naics: "333611"
+      employees: 120
+      location: "Torrance, CA"
+    - slug: "saronic"
+      company: "Saronic Technologies"
+      domain: "saronic.com"
+      naics: "336611"
+      employees: 700
+      location: "Austin, TX"
+    - slug: "base-power"
+      company: "Base Power"
+      domain: "basepowercompany.com"
+      naics: "335910"
+      employees: 400
+      location: "Austin, TX"
+    - slug: "heron-power"
+      company: "Heron Power"
+      domain: "heronpower.com"
+      naics: "335311"
+      employees: 150
+      location: "Scotts Valley, CA"
+    - slug: "bedrock-robotics"
+      company: "Bedrock Robotics"
+      domain: "bedrockrobotics.com"
+      naics: "333120"
+      employees: 120
+      location: "San Francisco, CA"
+    - slug: "machina-labs"
+      company: "Machina Labs"
+      domain: "machinalabs.ai"
+      naics: "332710"
+      employees: 180
+      location: "Chatsworth, CA"
+    - slug: "twelve"
+      company: "Twelve"
+      domain: "twelve.co"
+      naics: "325199"
+      employees: 350
+      location: "Berkeley, CA"
+    - slug: "carbon-robotics"
+      company: "Carbon Robotics"
+      domain: "carbonrobotics.com"
+      naics: "333111"
+      employees: 220
+      location: "Seattle, WA"
+
+lever:
+  enabled: true
+  rate_limit_rps: 4.0
+  boards:
+    - slug: "zoox"
+      company: "Zoox"
+      domain: "zoox.com"
+      naics: "336110"
+      employees: 2500
+      location: "Foster City, CA"
+    - slug: "sila"
+      company: "Sila Nanotechnologies"
+      domain: "silanano.com"
+      naics: "335910"
+      employees: 450
+      location: "Alameda, CA"
+    - slug: "brightmachines"
+      company: "Bright Machines"
+      domain: "brightmachines.com"
+      naics: "333999"
+      employees: 380
+      location: "San Francisco, CA"
+    - slug: "protolabs"
+      company: "Protolabs"
+      domain: "protolabs.com"
+      naics: "332710"
+      employees: 2400
+      location: "Maple Plain, MN"
+
+sec_edgar:
+  enabled: true
+  user_agent: "StocklySignalRadar/1.0 (gtm-research@analytos.ai)"
+  rate_limit_rps: 5.0
+  max_filings_per_scan: 55
+  forms: ["10-K", "10-Q"]
+  queries:
+    - '"material shortages" OR "component shortages"'
+    - '"safety stock" OR "lead times" "inventory"'
+    - '"inventory reduction" OR "inventory turns" "working capital"'
+    - '"expedited freight" OR "supplier delays"'
+    - '"Kanban" OR "ERP implementation" "manufacturing"'
+    - '"excess inventory" "shortages"'
+
+trade_news:
+  enabled: true
+  rate_limit_rps: 2.0
+  feeds:
+    - name: "Manufacturing Dive"
+      url: "https://www.manufacturingdive.com/feeds/news/"
+    - name: "Supply Chain Dive"
+      url: "https://www.supplychaindive.com/feeds/news/"

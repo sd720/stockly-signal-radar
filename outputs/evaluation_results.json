@@ -1,0 +1,525 @@
+{
+  "total_documents": 48,
+  "positive_documents": 35,
+  "negative_documents": 13,
+  "negative_pass_rate": 1.0,
+  "direct_metrics": {
+    "tp": 25,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9615,
+    "f1": 0.9804
+  },
+  "indirect_metrics": {
+    "tp": 28,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.9032,
+    "recall": 0.9032,
+    "f1": 0.9032
+  },
+  "overall_metrics": {
+    "tp": 53,
+    "fp": 3,
+    "fn": 4,
+    "precision": 0.9464,
+    "recall": 0.9298,
+    "f1": 0.9381
+  },
+  "failure_cases_count": 4,
+  "failure_cases": [
+    {
+      "doc_id": "eval_12",
+      "company": "Atlas Sheet Metal",
+      "title": "Expediter / Buyer",
+      "text_excerpt": "Atlas Sheet Metal fabricates server racks. Responsibilities include expediting critical materials and placing emergency spot buys to prevent line stops when vendor deliveries slip.",
+      "icp_status": "matched",
+      "expected": [
+        {
+          "signal_id": "emergency_purchases_expediting",
+          "match_type": "direct"
+        }
+      ],
+      "predicted": [
+        {
+          "signal_id": "emergency_purchases_expediting",
+          "match_type": "direct",
+          "quote": "Responsibilities include expediting critical materials and placing emergency spot buys to prevent line stops when vendor deliveries slip.",
+          "confidence": 0.95
+        },
+        {
+          "signal_id": "material_shortages_disrupt_production",
+          "match_type": "indirect",
+          "quote": "Responsibilities include expediting critical materials and placing emergency spot buys to prevent line stops when vendor deliveries slip.",
+          "confidence": 0.86
+        }
+      ],
+      "false_positives": [
+        [
+          "material_shortages_disrupt_production",
+          "indirect"
+        ]
+      ],
+      "false_negatives": [],
+      "note": ""
+    },
+    {
+      "doc_id": "eval_21",
+      "company": "Delta Automation Group",
+      "title": "Buyer / Planner",
+      "text_excerpt": "Delta builds robotic welding cells. Investigate supplier delays and their impact on orders while maintaining and updating safety stock and lead times in the ERP monthly.",
+      "icp_status": "matched",
+      "expected": [
+        {
+          "signal_id": "supplier_delays_require_manual_investigation",
+          "match_type": "direct"
+        },
+        {
+          "signal_id": "safety_stock_and_lead_times_reviewed_periodically",
+          "match_type": "direct"
+        }
+      ],
+      "predicted": [
+        {
+          "signal_id": "supplier_delays_require_manual_investigation",
+          "match_type": "direct",
+          "quote": "Investigate supplier delays and their impact on orders while maintaining and updating safety stock and lead times in the ERP monthly.",
+          "confidence": 0.95
+        },
+        {
+          "signal_id": "safety_stock_and_lead_times_reviewed_periodically",
+          "match_type": "indirect",
+          "quote": "Investigate supplier delays and their impact on orders while maintaining and updating safety stock and lead times in the ERP monthly.",
+          "confidence": 0.84
+        }
+      ],
+      "false_positives": [
+        [
+          "safety_stock_and_lead_times_reviewed_periodically",
+          "indirect"
+        ]
+      ],
+      "false_negatives": [
+        [
+          "safety_stock_and_lead_times_reviewed_periodically",
+          "direct"
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "doc_id": "eval_32",
+      "company": "Sovereign Defense Mfg",
+      "title": "Supply Chain Operations Lead",
+      "text_excerpt": "Sovereign builds radar enclosures. When suppliers push out dock dates, our planners currently have to dig through email chains and manually trace which downstream shop orders are exposed, while keeping emergency air carg",
+      "icp_status": "matched",
+      "expected": [
+        {
+          "signal_id": "supplier_delays_require_manual_investigation",
+          "match_type": "indirect"
+        },
+        {
+          "signal_id": "emergency_purchases_expediting",
+          "match_type": "indirect"
+        }
+      ],
+      "predicted": [
+        {
+          "signal_id": "confirmed_dates_differ_from_requested_dates",
+          "match_type": "indirect",
+          "quote": "When suppliers push out dock dates, our planners currently have to dig through email chains and manually trace which downstream shop orders are exposed, while keeping emergency air cargo on standby for late fasteners.",
+          "confidence": 0.85
+        }
+      ],
+      "false_positives": [
+        [
+          "confirmed_dates_differ_from_requested_dates",
+          "indirect"
+        ]
+      ],
+      "false_negatives": [
+        [
+          "emergency_purchases_expediting",
+          "indirect"
+        ],
+        [
+          "supplier_delays_require_manual_investigation",
+          "indirect"
+        ]
+      ],
+      "note": "Hard paraphrased indirect phrasing without standard 'past-due POs' or 'premium freight' keywords."
+    },
+    {
+      "doc_id": "eval_47",
+      "company": "Vector CNC Systems",
+      "title": "Materials & ERP Coordinator",
+      "text_excerpt": "Vector builds 5-axis machining centers. Note: we are migrating to Epicor next quarter and currently keep safety buffers flat year-round rather than reviewing them, while our planners still juggle a daily morning parts cr",
+      "icp_status": "matched",
+      "expected": [
+        {
+          "signal_id": "erp_modernization",
+          "match_type": "direct"
+        },
+        {
+          "signal_id": "manual_daily_shortage_reports",
+          "match_type": "indirect"
+        }
+      ],
+      "predicted": [
+        {
+          "signal_id": "erp_modernization",
+          "match_type": "direct",
+          "quote": "Note: we are migrating to Epicor next quarter and currently keep safety buffers flat year-round rather than reviewing them, while our planners still juggle a daily morning parts crunch before the floor shift star",
+          "confidence": 0.95
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [
+        [
+          "manual_daily_shortage_reports",
+          "indirect"
+        ]
+      ],
+      "note": "Tricky phrasing: explicitly says 'keep safety buffers flat rather than reviewing them' (negated safety stock signal!) plus informal 'morning parts crunch'."
+    }
+  ],
+  "per_doc_results": [
+    {
+      "doc_id": "eval_01",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_02",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_03",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_04",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_05",
+      "icp_status": "matched",
+      "expected_count": 3,
+      "predicted_count": 3,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_06",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_07",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_08",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_09",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_10",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_11",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_12",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 2,
+      "exact_match": false
+    },
+    {
+      "doc_id": "eval_13",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_14",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_15",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_16",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_17",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_18",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_19",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_20",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_21",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": false
+    },
+    {
+      "doc_id": "eval_22",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_23",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_24",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_25",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_26",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_27",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_28",
+      "icp_status": "matched",
+      "expected_count": 3,
+      "predicted_count": 3,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_29",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_30",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_31",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_32",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 1,
+      "exact_match": false
+    },
+    {
+      "doc_id": "eval_33",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 2,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_34",
+      "icp_status": "matched",
+      "expected_count": 1,
+      "predicted_count": 1,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_35",
+      "icp_status": "matched",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_36",
+      "icp_status": "matched",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_37",
+      "icp_status": "filtered_out",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_38",
+      "icp_status": "filtered_out",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_39",
+      "icp_status": "staffing_dropped",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_40",
+      "icp_status": "matched",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_41",
+      "icp_status": "filtered_out",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_42",
+      "icp_status": "filtered_out",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_43",
+      "icp_status": "matched",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_44",
+      "icp_status": "filtered_out",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_45",
+      "icp_status": "matched",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_46",
+      "icp_status": "filtered_out",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    },
+    {
+      "doc_id": "eval_47",
+      "icp_status": "matched",
+      "expected_count": 2,
+      "predicted_count": 1,
+      "exact_match": false
+    },
+    {
+      "doc_id": "eval_48",
+      "icp_status": "matched",
+      "expected_count": 0,
+      "predicted_count": 0,
+      "exact_match": true
+    }
+  ]
+}

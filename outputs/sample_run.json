@@ -1,0 +1,3954 @@
+{
+  "run_log": {
+    "run_id": "run_20261204_164054_72b400",
+    "mode": "on_demand",
+    "query": null,
+    "region": "US",
+    "started_at": "2026-12-04T16:40:54.611416+00:00",
+    "finished_at": "2026-12-04T16:43:13.109715+00:00",
+    "status": "completed",
+    "sources_hit": [
+      "greenhouse",
+      "ashby",
+      "lever",
+      "sec_edgar",
+      "trade_news"
+    ],
+    "source_stats": [
+      {
+        "source_name": "greenhouse",
+        "documents_fetched": 350,
+        "documents_cached": 298,
+        "documents_live": 52,
+        "errors": [],
+        "retries": 0,
+        "duration_ms": 12699
+      },
+      {
+        "source_name": "ashby",
+        "documents_fetched": 161,
+        "documents_cached": 87,
+        "documents_live": 74,
+        "errors": [],
+        "retries": 0,
+        "duration_ms": 4445
+      },
+      {
+        "source_name": "lever",
+        "documents_fetched": 49,
+        "documents_cached": 35,
+        "documents_live": 14,
+        "errors": [],
+        "retries": 0,
+        "duration_ms": 4818
+      },
+      {
+        "source_name": "sec_edgar",
+        "documents_fetched": 55,
+        "documents_cached": 35,
+        "documents_live": 20,
+        "errors": [],
+        "retries": 0,
+        "duration_ms": 92031
+      },
+      {
+        "source_name": "trade_news",
+        "documents_fetched": 4,
+        "documents_cached": 4,
+        "documents_live": 0,
+        "errors": [],
+        "retries": 0,
+        "duration_ms": 191
+      }
+    ],
+    "documents_fetched": 619,
+    "documents_new": 619,
+    "documents_icp_kept": 591,
+    "documents_icp_dropped": 27,
+    "staffing_dropped": 1,
+    "staffing_resolved": 0,
+    "matches_total": 70,
+    "matches_direct": 24,
+    "matches_indirect": 46,
+    "rejected_ungrounded_quotes": 0,
+    "companies_ranked": 34,
+    "llm_provider": "local_semantic",
+    "llm_input_tokens": 0,
+    "llm_output_tokens": 0,
+    "llm_cost_usd": 0.0,
+    "estimated_cost_per_100_docs_usd": 0.0,
+    "errors": []
+  },
+  "companies": [
+    {
+      "rank": 1,
+      "canonical_key": "figure ai",
+      "company": "Figure AI",
+      "aliases": [
+        "Figure AI"
+      ],
+      "domain": "figure.ai",
+      "location": "San Jose, CA",
+      "industry_naics": "333999",
+      "sic_code": null,
+      "employee_estimate": 500,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 28.66,
+      "tier": "Hot",
+      "signal_count": 6,
+      "distinct_signal_count": 6,
+      "top_signals": [
+        "PFEP or Kanban implementation",
+        "Supplier delays require manual order-impact investigation",
+        "Safety stock and lead times reviewed periodically",
+        "Manual daily shortage reports"
+      ],
+      "matched_stockly_modules": [
+        "Kanban / PFEP",
+        "Inventory Optimization",
+        "Supplier Collaboration",
+        "Shortage Alerts",
+        "MRP Copilot",
+        "ERP Sync",
+        "Dashboard"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-11-16",
+      "buyer_persona": "Materials Manager",
+      "outreach_angle": "[job posting: \"Other duties as assigned, including involvement in standard warehouse operating procedures t...\"] Saw you're rolling out PFEP and point-of-use replenishment loops\u2014Stockly turns static PFEP spreadsheets into live Kanban sizing and automated replenishment triggers.",
+      "score_breakdown": {
+        "base_signal_score": 17.66,
+        "breadth_bonus": 11.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 28.66,
+        "final_score": 28.66,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 17.66 (6 matches across 6 distinct signals) + Breadth 11.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 28.66",
+        "per_signal_contributions": [
+          {
+            "signal_id": "pfep_or_kanban_implementation",
+            "signal_name": "PFEP or Kanban implementation",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.88,
+            "recency": 1.0,
+            "recency_note": "18d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.96
+          },
+          {
+            "signal_id": "supplier_delays_require_manual_investigation",
+            "signal_name": "Supplier delays require manual order-impact investigation",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.87,
+            "recency": 0.85,
+            "recency_note": "37d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.328
+          },
+          {
+            "signal_id": "safety_stock_and_lead_times_reviewed_periodically",
+            "signal_name": "Safety stock and lead times reviewed periodically",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.84,
+            "recency": 0.85,
+            "recency_note": "37d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.213
+          },
+          {
+            "signal_id": "manual_daily_shortage_reports",
+            "signal_name": "Manual daily shortage reports",
+            "strength": "High",
+            "match_type": "indirect",
+            "weight": 4.0,
+            "confidence": 0.86,
+            "recency": 0.85,
+            "recency_note": "37d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.632
+          },
+          {
+            "signal_id": "emergency_purchases_expediting",
+            "signal_name": "Emergency purchases / expediting",
+            "strength": "High",
+            "match_type": "indirect",
+            "weight": 4.0,
+            "confidence": 0.85,
+            "recency": 0.85,
+            "recency_note": "37d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.601
+          },
+          {
+            "signal_id": "difficulty_hiring_experienced_planners",
+            "signal_name": "Difficulty hiring experienced planners",
+            "strength": "Medium-high",
+            "match_type": "indirect",
+            "weight": 3.0,
+            "confidence": 0.84,
+            "recency": 0.85,
+            "recency_note": "37d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.928
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Figure AI",
+          "domain": "figure.ai",
+          "signal_id": "pfep_or_kanban_implementation",
+          "signal_name": "PFEP or Kanban implementation",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Other duties as assigned, including involvement in standard warehouse operating procedures to support daily needs (including but not limited to receiving, point-of-use replenishment of material, material put away, operating within company ERP system, etc.).",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/figureai/jobs/4730030006",
+          "published_at": "2026-11-16",
+          "confidence": 0.88,
+          "reason": "Point-of-use replenishment, two-bin, or supermarket loops represent Kanban/PFEP execution.",
+          "stockly_alignment": [
+            "Kanban / PFEP",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_figureai_4730030006",
+          "doc_title": "Driver, Commercial Operations",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Figure AI",
+          "domain": "figure.ai",
+          "signal_id": "supplier_delays_require_manual_investigation",
+          "signal_name": "Supplier delays require manual order-impact investigation",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Expedite and de-expedite based on schedule movement; escalate supplier commit risk with clear impact statements.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/figureai/jobs/4724920006",
+          "published_at": "2026-10-28",
+          "confidence": 0.87,
+          "reason": "Tracing late supplier POs to affected work orders or slipping jobs implies manual order-impact investigation.",
+          "stockly_alignment": [
+            "Supplier Collaboration",
+            "Shortage Alerts",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_figureai_4724920006",
+          "doc_title": "NPI Buyer/Planner",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Figure AI",
+          "domain": "figure.ai",
+          "signal_id": "safety_stock_and_lead_times_reviewed_periodically",
+          "signal_name": "Safety stock and lead times reviewed periodically",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Maintain accurate item master for BOMs, CTB/planning trackers, and lead times as well as cost in defined tools for transition into ERP as parts mature from prototype to production status.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/figureai/jobs/4724920006",
+          "published_at": "2026-10-28",
+          "confidence": 0.84,
+          "reason": "Manually tuning ERP safety stock, min-max levels, or vendor lead times implies periodic manual parameter reviews.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "ERP Sync"
+          ],
+          "doc_id": "gh_figureai_4724920006",
+          "doc_title": "NPI Buyer/Planner",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Figure AI",
+          "domain": "figure.ai",
+          "signal_id": "manual_daily_shortage_reports",
+          "signal_name": "Manual daily shortage reports",
+          "strength": "High",
+          "match_type": "indirect",
+          "evidence_quote": "You will work daily with Design Engineering, NPI, Manufacturing, Global Supply Chain, Quality, and Logistics teams to ensure pilot builds are clear-to-build in an environment where the design changes rapidly without notice.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/figureai/jobs/4724920006",
+          "published_at": "2026-10-28",
+          "confidence": 0.86,
+          "reason": "Owning a daily hot list or clear-to-build spreadsheet is a manual daily shortage report.",
+          "stockly_alignment": [
+            "Dashboard",
+            "Shortage Alerts"
+          ],
+          "doc_id": "gh_figureai_4724920006",
+          "doc_title": "NPI Buyer/Planner",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Figure AI",
+          "domain": "figure.ai",
+          "signal_id": "emergency_purchases_expediting",
+          "signal_name": "Emergency purchases / expediting",
+          "strength": "High",
+          "match_type": "indirect",
+          "evidence_quote": "Manage buys against unreleased or non-standard parts, including drop-in samples, distributor spot buys, and broker sourcing when authorized.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/figureai/jobs/4724920006",
+          "published_at": "2026-10-28",
+          "confidence": 0.85,
+          "reason": "Using premium freight, spot buys, or dedicated expediting implies reactive supply recovery.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Supplier Collaboration"
+          ],
+          "doc_id": "gh_figureai_4724920006",
+          "doc_title": "NPI Buyer/Planner",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Figure AI",
+          "domain": "figure.ai",
+          "signal_id": "difficulty_hiring_experienced_planners",
+          "signal_name": "Difficulty hiring experienced planners",
+          "strength": "Medium-high",
+          "match_type": "indirect",
+          "evidence_quote": "Global Supply Manager, EE and Semiconductors",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/figureai/jobs/4648671006",
+          "published_at": "2026-10-28",
+          "confidence": 0.84,
+          "reason": "Cross-posting pattern: planner role 'Global Supply Manager, EE and Semiconductors' has remained open/reposted for 311 days (>= 90 days).",
+          "stockly_alignment": [
+            "MRP Copilot",
+            "Dashboard",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_figureai_4648671006",
+          "doc_title": "Global Supply Manager, EE and Semiconductors",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "canonical_key": "skydio",
+      "company": "Skydio",
+      "aliases": [
+        "Skydio"
+      ],
+      "domain": "skydio.com",
+      "location": "San Mateo, California, United States",
+      "industry_naics": "336411",
+      "sic_code": null,
+      "employee_estimate": 850,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 20.52,
+      "tier": "Hot",
+      "signal_count": 5,
+      "distinct_signal_count": 5,
+      "top_signals": [
+        "Excess inventory and shortages coexist",
+        "Material shortages disrupt production",
+        "Safety stock and lead times reviewed periodically",
+        "Inventory reduction mandate without service compromise"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Dashboard",
+        "MRP Copilot",
+        "Shortage Alerts",
+        "ERP Sync"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-09-25",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Analyze/develop inventory metrics (turns, accuracy, shortages, excess/obsolete stock) and dr...\"] Saw signals that your operation is balancing excess stock alongside critical part shortages\u2014Stockly rebalances ERP inventory targets SKU by SKU so capital isn't trapped in the wrong parts.",
+      "score_breakdown": {
+        "base_signal_score": 11.72,
+        "breadth_bonus": 8.8,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 20.52,
+        "final_score": 20.52,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 11.72 (5 matches across 5 distinct signals) + Breadth 8.8 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 20.52",
+        "per_signal_contributions": [
+          {
+            "signal_id": "excess_inventory_and_shortages_coexist",
+            "signal_name": "Excess inventory and shortages coexist",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.86,
+            "recency": 0.65,
+            "recency_note": "108d (91-180d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.516
+          },
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.86,
+            "recency": 0.65,
+            "recency_note": "108d (91-180d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.516
+          },
+          {
+            "signal_id": "safety_stock_and_lead_times_reviewed_periodically",
+            "signal_name": "Safety stock and lead times reviewed periodically",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.84,
+            "recency": 0.85,
+            "recency_note": "70d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.213
+          },
+          {
+            "signal_id": "inventory_reduction_mandate",
+            "signal_name": "Inventory reduction mandate without service compromise",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.84,
+            "recency": 0.65,
+            "recency_note": "108d (91-180d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.457
+          },
+          {
+            "signal_id": "difficulty_hiring_experienced_planners",
+            "signal_name": "Difficulty hiring experienced planners",
+            "strength": "Medium-high",
+            "match_type": "indirect",
+            "weight": 3.0,
+            "confidence": 0.84,
+            "recency": 0.45,
+            "recency_note": "353d (181-365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.021
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Skydio",
+          "domain": "skydio.com",
+          "signal_id": "excess_inventory_and_shortages_coexist",
+          "signal_name": "Excess inventory and shortages coexist",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Analyze/develop inventory metrics (turns, accuracy, shortages, excess/obsolete stock) and drive continuous improvement initiatives.",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/skydio/da522bcb-d847-40ef-bb5b-c9d84c3dc6b1",
+          "published_at": "2026-08-18",
+          "confidence": 0.86,
+          "reason": "Describes simultaneous slow-moving/excess stock and critical component stockouts.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "ab_skydio_da522bcb-d847-40ef-bb5b-c9d84c3dc6b1",
+          "doc_title": "Inventory Control Manager",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Skydio",
+          "domain": "skydio.com",
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Ensures the right materials are available at the right time, minimizing line stoppages and supporting on-time delivery of high-value aerospace components.",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/skydio/da522bcb-d847-40ef-bb5b-c9d84c3dc6b1",
+          "published_at": "2026-08-18",
+          "confidence": 0.86,
+          "reason": "Protecting assembly lines from missing parts indicates material shortages disrupting production.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "ab_skydio_da522bcb-d847-40ef-bb5b-c9d84c3dc6b1",
+          "doc_title": "Inventory Control Manager",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Skydio",
+          "domain": "skydio.com",
+          "signal_id": "safety_stock_and_lead_times_reviewed_periodically",
+          "signal_name": "Safety stock and lead times reviewed periodically",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Maintain vendor and component information in ERP systems, including Standard Cost, Lead Time, MOQ, Logistics Lead Time, Payment Terms, etc.",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/skydio/de4e2f3b-de1c-4a3a-950e-e54da7a141a0",
+          "published_at": "2026-09-25",
+          "confidence": 0.84,
+          "reason": "Manually tuning ERP safety stock, min-max levels, or vendor lead times implies periodic manual parameter reviews.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "ERP Sync"
+          ],
+          "doc_id": "ab_skydio_de4e2f3b-de1c-4a3a-950e-e54da7a141a0",
+          "doc_title": "Senior Buyer",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Skydio",
+          "domain": "skydio.com",
+          "signal_id": "inventory_reduction_mandate",
+          "signal_name": "Inventory reduction mandate without service compromise",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Reduces excess, obsolete, and inaccurate inventory, improving inventory turns and freeing up working capital.",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/skydio/da522bcb-d847-40ef-bb5b-c9d84c3dc6b1",
+          "published_at": "2026-08-18",
+          "confidence": 0.84,
+          "reason": "Mandate to improve inventory turns or balance inventory against service levels points to an inventory optimization mandate.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Dashboard"
+          ],
+          "doc_id": "ab_skydio_da522bcb-d847-40ef-bb5b-c9d84c3dc6b1",
+          "doc_title": "Inventory Control Manager",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Skydio",
+          "domain": "skydio.com",
+          "signal_id": "difficulty_hiring_experienced_planners",
+          "signal_name": "Difficulty hiring experienced planners",
+          "strength": "Medium-high",
+          "match_type": "indirect",
+          "evidence_quote": "Staff Global Supply Manager, Mechanicals",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/skydio/2ffe6453-4a2f-4dfb-94f8-882f731a11ae",
+          "published_at": "2025-12-16",
+          "confidence": 0.84,
+          "reason": "Cross-posting pattern: planner role 'Staff Global Supply Manager, Mechanicals' has remained open/reposted for 353 days (>= 90 days).",
+          "stockly_alignment": [
+            "MRP Copilot",
+            "Dashboard",
+            "Inventory Optimization"
+          ],
+          "doc_id": "ab_skydio_2ffe6453-4a2f-4dfb-94f8-882f731a11ae",
+          "doc_title": "Staff Global Supply Manager, Mechanicals",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "canonical_key": "base power",
+      "company": "Base Power",
+      "aliases": [
+        "Base Power"
+      ],
+      "domain": "basepowercompany.com",
+      "location": "Austin, TX",
+      "industry_naics": "335910",
+      "sic_code": null,
+      "employee_estimate": 400,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 15.15,
+      "tier": "Hot",
+      "signal_count": 3,
+      "distinct_signal_count": 3,
+      "top_signals": [
+        "Material shortages disrupt production",
+        "Inventory reduction mandate without service compromise",
+        "Manual daily shortage reports"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Dashboard",
+        "MRP Copilot",
+        "Inventory Optimization"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-12-03",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Calculate and surface financial exposure for WIP inventory, blocked production, and tax cred...\"] Noticed your team is managing material shortages impacting production schedules\u2014Stockly plugs into your ERP to flag part stockouts before they cause line-down events.",
+      "score_breakdown": {
+        "base_signal_score": 10.75,
+        "breadth_bonus": 4.4,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 15.15,
+        "final_score": 15.15,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 10.75 (3 matches across 3 distinct signals) + Breadth 4.4 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 15.15",
+        "per_signal_contributions": [
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.86,
+            "recency": 1.0,
+            "recency_note": "1d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.87
+          },
+          {
+            "signal_id": "inventory_reduction_mandate",
+            "signal_name": "Inventory reduction mandate without service compromise",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.84,
+            "recency": 1.0,
+            "recency_note": "1d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.78
+          },
+          {
+            "signal_id": "manual_daily_shortage_reports",
+            "signal_name": "Manual daily shortage reports",
+            "strength": "High",
+            "match_type": "indirect",
+            "weight": 4.0,
+            "confidence": 0.86,
+            "recency": 1.0,
+            "recency_note": "1d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.096
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Base Power",
+          "domain": "basepowercompany.com",
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Calculate and surface financial exposure for WIP inventory, blocked production, and tax credit risk.",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/base-power/e2eb05ac-5d49-4ba8-8897-c874dd720640",
+          "published_at": "2026-12-03",
+          "confidence": 0.86,
+          "reason": "Protecting assembly lines from missing parts indicates material shortages disrupting production.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "ab_base-power_e2eb05ac-5d49-4ba8-8897-c874dd720640",
+          "doc_title": "Supply Chain Tooling Engineer",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Base Power",
+          "domain": "basepowercompany.com",
+          "signal_id": "inventory_reduction_mandate",
+          "signal_name": "Inventory reduction mandate without service compromise",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Turn production demand into supply plans in our ERP, balancing service levels, inventory, and cost.",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/base-power/6996b61a-3f41-45db-9f20-d767950237de",
+          "published_at": "2026-12-03",
+          "confidence": 0.84,
+          "reason": "Mandate to improve inventory turns or balance inventory against service levels points to an inventory optimization mandate.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Dashboard"
+          ],
+          "doc_id": "ab_base-power_6996b61a-3f41-45db-9f20-d767950237de",
+          "doc_title": "Material Planner",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Base Power",
+          "domain": "basepowercompany.com",
+          "signal_id": "manual_daily_shortage_reports",
+          "signal_name": "Manual daily shortage reports",
+          "strength": "High",
+          "match_type": "indirect",
+          "evidence_quote": "Build and own a supply chain control tower - multi-tier supplier visibility, clear-to-build detection, and real-time dashboards tracking production readiness and blocked orders.",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/base-power/e2eb05ac-5d49-4ba8-8897-c874dd720640",
+          "published_at": "2026-12-03",
+          "confidence": 0.86,
+          "reason": "Owning a daily hot list or clear-to-build spreadsheet is a manual daily shortage report.",
+          "stockly_alignment": [
+            "Dashboard",
+            "Shortage Alerts"
+          ],
+          "doc_id": "ab_base-power_e2eb05ac-5d49-4ba8-8897-c874dd720640",
+          "doc_title": "Supply Chain Tooling Engineer",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "canonical_key": "vast space",
+      "company": "Vast Space",
+      "aliases": [
+        "Vast Space"
+      ],
+      "domain": "vastspace.com",
+      "location": "Long Beach, California, United States",
+      "industry_naics": "336414",
+      "sic_code": null,
+      "employee_estimate": 650,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 14.33,
+      "tier": "Hot",
+      "signal_count": 3,
+      "distinct_signal_count": 3,
+      "top_signals": [
+        "Material shortages disrupt production",
+        "Increasing product variety",
+        "Difficulty hiring experienced planners"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Dashboard",
+        "MRP Copilot",
+        "Inventory Optimization",
+        "Kanban / PFEP"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-11-30",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Identify and escalate issues impacting production schedules such as material shortages, tool...\"] Noticed your team is managing material shortages impacting production schedules\u2014Stockly plugs into your ERP to flag part stockouts before they cause line-down events.",
+      "score_breakdown": {
+        "base_signal_score": 9.93,
+        "breadth_bonus": 4.4,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 14.33,
+        "final_score": 14.33,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 9.93 (3 matches across 3 distinct signals) + Breadth 4.4 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 14.33",
+        "per_signal_contributions": [
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "direct",
+            "weight": 5.0,
+            "confidence": 0.95,
+            "recency": 1.0,
+            "recency_note": "4d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 4.75
+          },
+          {
+            "signal_id": "increasing_product_variety",
+            "signal_name": "Increasing product variety",
+            "strength": "High",
+            "match_type": "indirect",
+            "weight": 4.0,
+            "confidence": 0.81,
+            "recency": 1.0,
+            "recency_note": "4d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.916
+          },
+          {
+            "signal_id": "difficulty_hiring_experienced_planners",
+            "signal_name": "Difficulty hiring experienced planners",
+            "strength": "Medium-high",
+            "match_type": "indirect",
+            "weight": 3.0,
+            "confidence": 0.84,
+            "recency": 1.0,
+            "recency_note": "4d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.268
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Vast Space",
+          "domain": "vastspace.com",
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "direct",
+          "evidence_quote": "Identify and escalate issues impacting production schedules such as material shortages, tooling availability, quality holds, or documentation gaps.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://boards.greenhouse.io/vast/jobs/4664779006?gh_jid=4664779006",
+          "published_at": "2026-11-30",
+          "confidence": 0.95,
+          "reason": "Direct mention of material shortages disrupt production in job posting.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_vast_4664779006",
+          "doc_title": "Manufacturing Coordinator, Avionics",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Vast Space",
+          "domain": "vastspace.com",
+          "signal_id": "increasing_product_variety",
+          "signal_name": "Increasing product variety",
+          "strength": "High",
+          "match_type": "indirect",
+          "evidence_quote": "These are New Product Introduction (NPI) roles: the planner joins while designs are still maturing, well before a stable production BOM exists, and carries assigned hardware from first engineering demand through flight-unit delivery.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://boards.greenhouse.io/vast/jobs/4611326006?gh_jid=4611326006",
+          "published_at": "2026-11-30",
+          "confidence": 0.81,
+          "reason": "Scaling multi-level BOMs, ECOs, and NPIs reflects rising product variety and planning complexity.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Kanban / PFEP",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_vast_4611326006",
+          "doc_title": "Demand & Supply Planner",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Vast Space",
+          "domain": "vastspace.com",
+          "signal_id": "difficulty_hiring_experienced_planners",
+          "signal_name": "Difficulty hiring experienced planners",
+          "strength": "Medium-high",
+          "match_type": "indirect",
+          "evidence_quote": "Demand & Supply Planner",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://boards.greenhouse.io/vast/jobs/4611326006?gh_jid=4611326006",
+          "published_at": "2026-11-30",
+          "confidence": 0.84,
+          "reason": "Cross-posting pattern: planner role 'Demand & Supply Planner' has remained open/reposted for 409 days (>= 90 days).",
+          "stockly_alignment": [
+            "MRP Copilot",
+            "Dashboard",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_vast_4611326006",
+          "doc_title": "Demand & Supply Planner",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "canonical_key": "formlabs",
+      "company": "Formlabs",
+      "aliases": [
+        "Formlabs"
+      ],
+      "domain": "formlabs.com",
+      "location": "Somerville, MA",
+      "industry_naics": "333249",
+      "sic_code": null,
+      "employee_estimate": 850,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 14.03,
+      "tier": "Hot",
+      "signal_count": 3,
+      "distinct_signal_count": 3,
+      "top_signals": [
+        "PFEP or Kanban implementation",
+        "Increasing product variety",
+        "Difficulty hiring experienced planners"
+      ],
+      "matched_stockly_modules": [
+        "Kanban / PFEP",
+        "Inventory Optimization",
+        "MRP Copilot",
+        "Dashboard"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-11-25",
+      "buyer_persona": "Materials Manager",
+      "outreach_angle": "[job posting: \"Own a PFEP (Plan for every part) in an NPI BOM - Manage supplier selection, negotiation, and...\"] Saw you're rolling out PFEP and point-of-use replenishment loops\u2014Stockly turns static PFEP spreadsheets into live Kanban sizing and automated replenishment triggers.",
+      "score_breakdown": {
+        "base_signal_score": 9.63,
+        "breadth_bonus": 4.4,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 14.03,
+        "final_score": 14.03,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 9.63 (3 matches across 3 distinct signals) + Breadth 4.4 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 14.03",
+        "per_signal_contributions": [
+          {
+            "signal_id": "pfep_or_kanban_implementation",
+            "signal_name": "PFEP or Kanban implementation",
+            "strength": "Very high",
+            "match_type": "direct",
+            "weight": 5.0,
+            "confidence": 0.89,
+            "recency": 1.0,
+            "recency_note": "22d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 4.45
+          },
+          {
+            "signal_id": "increasing_product_variety",
+            "signal_name": "Increasing product variety",
+            "strength": "High",
+            "match_type": "indirect",
+            "weight": 4.0,
+            "confidence": 0.81,
+            "recency": 1.0,
+            "recency_note": "22d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.916
+          },
+          {
+            "signal_id": "difficulty_hiring_experienced_planners",
+            "signal_name": "Difficulty hiring experienced planners",
+            "strength": "Medium-high",
+            "match_type": "indirect",
+            "weight": 3.0,
+            "confidence": 0.84,
+            "recency": 1.0,
+            "recency_note": "9d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.268
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Formlabs",
+          "domain": "formlabs.com",
+          "signal_id": "pfep_or_kanban_implementation",
+          "signal_name": "PFEP or Kanban implementation",
+          "strength": "Very high",
+          "match_type": "direct",
+          "evidence_quote": "Own a PFEP (Plan for every part) in an NPI BOM - Manage supplier selection, negotiation, and contract execution to secure optimal value, quality, and risk mitigation",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://careers.formlabs.com/job/8281472/apply/?gh_jid=8281472",
+          "published_at": "2026-11-12",
+          "confidence": 0.89,
+          "reason": "Direct mention of pfep or kanban implementation in job posting.",
+          "stockly_alignment": [
+            "Kanban / PFEP",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_formlabs_8281472",
+          "doc_title": "Global Sourcing Manager",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Formlabs",
+          "domain": "formlabs.com",
+          "signal_id": "increasing_product_variety",
+          "signal_name": "Increasing product variety",
+          "strength": "High",
+          "match_type": "indirect",
+          "evidence_quote": "Own a PFEP (Plan for every part) in an NPI BOM - Manage supplier selection, negotiation, and contract execution to secure optimal value, quality, and risk mitigation",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://careers.formlabs.com/job/8281472/apply/?gh_jid=8281472",
+          "published_at": "2026-11-12",
+          "confidence": 0.81,
+          "reason": "Scaling multi-level BOMs, ECOs, and NPIs reflects rising product variety and planning complexity.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Kanban / PFEP",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_formlabs_8281472",
+          "doc_title": "Global Sourcing Manager",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Formlabs",
+          "domain": "formlabs.com",
+          "signal_id": "difficulty_hiring_experienced_planners",
+          "signal_name": "Difficulty hiring experienced planners",
+          "strength": "Medium-high",
+          "match_type": "indirect",
+          "evidence_quote": "Global Supply Manager",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://careers.formlabs.com/job/6649014/apply/?gh_jid=6649014",
+          "published_at": "2026-11-25",
+          "confidence": 0.84,
+          "reason": "Cross-posting pattern: planner role 'Global Supply Manager' has remained open/reposted for 648 days (>= 90 days).",
+          "stockly_alignment": [
+            "MRP Copilot",
+            "Dashboard",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_formlabs_6649014",
+          "doc_title": "Global Supply Manager",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "canonical_key": "redwood materials",
+      "company": "Redwood Materials",
+      "aliases": [
+        "Redwood Materials"
+      ],
+      "domain": "redwoodmaterials.com",
+      "location": "San Francisco, California, United States",
+      "industry_naics": "335910",
+      "sic_code": null,
+      "employee_estimate": 1100,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 13.39,
+      "tier": "Hot",
+      "signal_count": 3,
+      "distinct_signal_count": 3,
+      "top_signals": [
+        "Material shortages disrupt production",
+        "Manual daily shortage reports",
+        "Difficulty hiring experienced planners"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Dashboard",
+        "MRP Copilot",
+        "Inventory Optimization"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-12-04",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Working with Supply Chain, Engineering, Manufacturing, and Finance, the role identifies mate...\"] Noticed your team is managing material shortages impacting production schedules\u2014Stockly plugs into your ERP to flag part stockouts before they cause line-down events.",
+      "score_breakdown": {
+        "base_signal_score": 8.99,
+        "breadth_bonus": 4.4,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 13.39,
+        "final_score": 13.39,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 8.99 (3 matches across 3 distinct signals) + Breadth 4.4 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 13.39",
+        "per_signal_contributions": [
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.83,
+            "recency": 1.0,
+            "recency_note": "0d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.735
+          },
+          {
+            "signal_id": "manual_daily_shortage_reports",
+            "signal_name": "Manual daily shortage reports",
+            "strength": "High",
+            "match_type": "indirect",
+            "weight": 4.0,
+            "confidence": 0.86,
+            "recency": 1.0,
+            "recency_note": "0d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.096
+          },
+          {
+            "signal_id": "difficulty_hiring_experienced_planners",
+            "signal_name": "Difficulty hiring experienced planners",
+            "strength": "Medium-high",
+            "match_type": "indirect",
+            "weight": 3.0,
+            "confidence": 0.8,
+            "recency": 1.0,
+            "recency_note": "0d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.16
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Redwood Materials",
+          "domain": "redwoodmaterials.com",
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Working with Supply Chain, Engineering, Manufacturing, and Finance, the role identifies material constraints early, resolves shortages, and manages the inventory impact of engineering changes and new product introduction builds.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6228525004?gh_jid=6228525004",
+          "published_at": "2026-12-04",
+          "confidence": 0.83,
+          "reason": "Material availability constraints impacting build schedules indicate shortage-driven disruption.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_redwoodmaterials_6228525004",
+          "doc_title": "Senior Production Material Planner, Energy Storage",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Redwood Materials",
+          "domain": "redwoodmaterials.com",
+          "signal_id": "manual_daily_shortage_reports",
+          "signal_name": "Manual daily shortage reports",
+          "strength": "High",
+          "match_type": "indirect",
+          "evidence_quote": "Perform daily supply and constraint management, including clear-to-build and run-out analysis, and resolve shortages and exceptions ahead of the build schedule",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6228525004?gh_jid=6228525004",
+          "published_at": "2026-12-04",
+          "confidence": 0.86,
+          "reason": "Owning a daily hot list or clear-to-build spreadsheet is a manual daily shortage report.",
+          "stockly_alignment": [
+            "Dashboard",
+            "Shortage Alerts"
+          ],
+          "doc_id": "gh_redwoodmaterials_6228525004",
+          "doc_title": "Senior Production Material Planner, Energy Storage",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Redwood Materials",
+          "domain": "redwoodmaterials.com",
+          "signal_id": "difficulty_hiring_experienced_planners",
+          "signal_name": "Difficulty hiring experienced planners",
+          "strength": "Medium-high",
+          "match_type": "indirect",
+          "evidence_quote": "Global Supply Manager, Electronics & PCBA",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://boards.greenhouse.io/redwoodmaterials/jobs/6183894004?gh_jid=6183894004",
+          "published_at": "2026-12-04",
+          "confidence": 0.8,
+          "reason": "Cross-posting pattern: 4 planner/supply roles open simultaneously (Global Supply Manager, Electronics & PCBA, Senior Production Material Planner, Energy Storage, Staff Global Supply Manager, Construction).",
+          "stockly_alignment": [
+            "MRP Copilot",
+            "Dashboard",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_redwoodmaterials_6183894004",
+          "doc_title": "Global Supply Manager, Electronics & PCBA",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "canonical_key": "mach industries",
+      "company": "Mach Industries",
+      "aliases": [
+        "Mach Industries"
+      ],
+      "domain": "machindustries.com",
+      "location": "Victorville, California, United States",
+      "industry_naics": "336411",
+      "sic_code": null,
+      "employee_estimate": 250,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 12.94,
+      "tier": "Hot",
+      "signal_count": 6,
+      "distinct_signal_count": 3,
+      "top_signals": [
+        "PFEP or Kanban implementation",
+        "Difficulty hiring experienced planners",
+        "Corporate AI initiative"
+      ],
+      "matched_stockly_modules": [
+        "Kanban / PFEP",
+        "Inventory Optimization",
+        "MRP Copilot",
+        "Dashboard"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-11-20",
+      "buyer_persona": "Materials Manager",
+      "outreach_angle": "[job posting: \"Develop a plan for every part (PFEP) covering the full bill of materials for new products, r...\"] Saw you're rolling out PFEP and point-of-use replenishment loops\u2014Stockly turns static PFEP spreadsheets into live Kanban sizing and automated replenishment triggers.",
+      "score_breakdown": {
+        "base_signal_score": 8.54,
+        "breadth_bonus": 4.4,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 12.94,
+        "final_score": 12.94,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 8.54 (6 matches across 3 distinct signals) + Breadth 4.4 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 12.94",
+        "per_signal_contributions": [
+          {
+            "signal_id": "pfep_or_kanban_implementation",
+            "signal_name": "PFEP or Kanban implementation",
+            "strength": "Very high",
+            "match_type": "direct",
+            "weight": 5.0,
+            "confidence": 0.95,
+            "recency": 0.85,
+            "recency_note": "58d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 4.037
+          },
+          {
+            "signal_id": "pfep_or_kanban_implementation",
+            "signal_name": "PFEP or Kanban implementation",
+            "strength": "Very high",
+            "match_type": "direct",
+            "weight": 5.0,
+            "confidence": 0.89,
+            "recency": 0.85,
+            "recency_note": "53d (31-90d)",
+            "repeat_factor": 0.35,
+            "contribution": 1.324
+          },
+          {
+            "signal_id": "pfep_or_kanban_implementation",
+            "signal_name": "PFEP or Kanban implementation",
+            "strength": "Very high",
+            "match_type": "direct",
+            "weight": 5.0,
+            "confidence": 0.89,
+            "recency": 0.85,
+            "recency_note": "39d (31-90d)",
+            "repeat_factor": 0.12,
+            "contribution": 0.463
+          },
+          {
+            "signal_id": "pfep_or_kanban_implementation",
+            "signal_name": "PFEP or Kanban implementation",
+            "strength": "Very high",
+            "match_type": "direct",
+            "weight": 5.0,
+            "confidence": 0.89,
+            "recency": 0.85,
+            "recency_note": "86d (31-90d)",
+            "repeat_factor": 0.04,
+            "contribution": 0.162
+          },
+          {
+            "signal_id": "difficulty_hiring_experienced_planners",
+            "signal_name": "Difficulty hiring experienced planners",
+            "strength": "Medium-high",
+            "match_type": "indirect",
+            "weight": 3.0,
+            "confidence": 0.84,
+            "recency": 1.0,
+            "recency_note": "14d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.268
+          },
+          {
+            "signal_id": "corporate_ai_initiative",
+            "signal_name": "Corporate AI initiative",
+            "strength": "Low",
+            "match_type": "indirect",
+            "weight": 0.5,
+            "confidence": 0.74,
+            "recency": 0.85,
+            "recency_note": "58d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 0.283
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Mach Industries",
+          "domain": "machindustries.com",
+          "signal_id": "pfep_or_kanban_implementation",
+          "signal_name": "PFEP or Kanban implementation",
+          "strength": "Very high",
+          "match_type": "direct",
+          "evidence_quote": "Develop a plan for every part (PFEP) covering the full bill of materials for new products, rate increases, and site expansions, defining each part's storage location, packaging, replenishment method, and deliv",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/machindustries/jobs/4436973009",
+          "published_at": "2026-10-07",
+          "confidence": 0.95,
+          "reason": "Direct mention of pfep or kanban implementation in job posting.",
+          "stockly_alignment": [
+            "Kanban / PFEP",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_machindustries_4436973009",
+          "doc_title": "Lead Manufacturing Engineer, Material Flow",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Mach Industries",
+          "domain": "machindustries.com",
+          "signal_id": "pfep_or_kanban_implementation",
+          "signal_name": "PFEP or Kanban implementation",
+          "strength": "Very high",
+          "match_type": "direct",
+          "evidence_quote": "Support PFEP, including dunnage and material presentation",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/machindustries/jobs/4393144009",
+          "published_at": "2026-10-12",
+          "confidence": 0.89,
+          "reason": "Direct mention of pfep or kanban implementation in job posting.",
+          "stockly_alignment": [
+            "Kanban / PFEP",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_machindustries_4393144009",
+          "doc_title": "December 2026 New Graduate Engineer, Manufacturing",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Mach Industries",
+          "domain": "machindustries.com",
+          "signal_id": "pfep_or_kanban_implementation",
+          "signal_name": "PFEP or Kanban implementation",
+          "strength": "Very high",
+          "match_type": "direct",
+          "evidence_quote": "Own PFEP (Plan for Every Part) and packaging master data.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/machindustries/jobs/4468541009",
+          "published_at": "2026-10-26",
+          "confidence": 0.89,
+          "reason": "Direct mention of pfep or kanban implementation in job posting.",
+          "stockly_alignment": [
+            "Kanban / PFEP",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_machindustries_4468541009",
+          "doc_title": "Lead Manufacturing Engineer, Packaging",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Mach Industries",
+          "domain": "machindustries.com",
+          "signal_id": "pfep_or_kanban_implementation",
+          "signal_name": "PFEP or Kanban implementation",
+          "strength": "Very high",
+          "match_type": "direct",
+          "evidence_quote": "Support PFEP (dunnage & material display), release controlled work instructions/quality gates in MES, and provide daily production support during validation and factory production ramp.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/machindustries/jobs/4399963009",
+          "published_at": "2026-09-09",
+          "confidence": 0.89,
+          "reason": "Direct mention of pfep or kanban implementation in job posting.",
+          "stockly_alignment": [
+            "Kanban / PFEP",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_machindustries_4399963009",
+          "doc_title": "May 2027 New Graduate Engineer, Manufacturing",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Mach Industries",
+          "domain": "machindustries.com",
+          "signal_id": "difficulty_hiring_experienced_planners",
+          "signal_name": "Difficulty hiring experienced planners",
+          "strength": "Medium-high",
+          "match_type": "indirect",
+          "evidence_quote": "Global Supply Manager, Indirect & CapEx",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/machindustries/jobs/4387298009",
+          "published_at": "2026-11-20",
+          "confidence": 0.84,
+          "reason": "Cross-posting pattern: planner role 'Global Supply Manager, Indirect & CapEx' has remained open/reposted for 95 days (>= 90 days).",
+          "stockly_alignment": [
+            "MRP Copilot",
+            "Dashboard",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_machindustries_4387298009",
+          "doc_title": "Global Supply Manager, Indirect & CapEx",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Mach Industries",
+          "domain": "machindustries.com",
+          "signal_id": "corporate_ai_initiative",
+          "signal_name": "Corporate AI initiative",
+          "strength": "Low",
+          "match_type": "indirect",
+          "evidence_quote": "Use approved data analytics and AI-enabled tools to predict material-flow bottlenecks and optimize throughput in near real time.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/machindustries/jobs/4436973009",
+          "published_at": "2026-10-07",
+          "confidence": 0.74,
+          "reason": "Exploring AI or digital transformation across manufacturing operations signals a corporate AI initiative.",
+          "stockly_alignment": [
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_machindustries_4436973009",
+          "doc_title": "Lead Manufacturing Engineer, Material Flow",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "canonical_key": "divergent technologies",
+      "company": "Divergent Technologies",
+      "aliases": [
+        "Divergent Technologies"
+      ],
+      "domain": "divergent3d.com",
+      "location": "Long Beach, California, United States; Torrance, California, United States",
+      "industry_naics": "336390",
+      "sic_code": null,
+      "employee_estimate": 450,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 10.74,
+      "tier": "Warm",
+      "signal_count": 3,
+      "distinct_signal_count": 3,
+      "top_signals": [
+        "Material shortages disrupt production",
+        "Difficulty hiring experienced planners",
+        "Corporate AI initiative"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Dashboard",
+        "MRP Copilot",
+        "Inventory Optimization"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-12-03",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Manage procurement execution for internal development builds, including supplier coordinatio...\"] Noticed your team is managing material shortages impacting production schedules\u2014Stockly plugs into your ERP to flag part stockouts before they cause line-down events.",
+      "score_breakdown": {
+        "base_signal_score": 6.34,
+        "breadth_bonus": 4.4,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 10.74,
+        "final_score": 10.74,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 6.34 (3 matches across 3 distinct signals) + Breadth 4.4 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 10.74",
+        "per_signal_contributions": [
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.83,
+            "recency": 1.0,
+            "recency_note": "1d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.735
+          },
+          {
+            "signal_id": "difficulty_hiring_experienced_planners",
+            "signal_name": "Difficulty hiring experienced planners",
+            "strength": "Medium-high",
+            "match_type": "indirect",
+            "weight": 3.0,
+            "confidence": 0.84,
+            "recency": 1.0,
+            "recency_note": "1d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.268
+          },
+          {
+            "signal_id": "corporate_ai_initiative",
+            "signal_name": "Corporate AI initiative",
+            "strength": "Low",
+            "match_type": "indirect",
+            "weight": 0.5,
+            "confidence": 0.74,
+            "recency": 1.0,
+            "recency_note": "1d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 0.333
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Divergent Technologies",
+          "domain": "divergent3d.com",
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Manage procurement execution for internal development builds, including supplier coordination, delivery tracking, expediting, and resolution of material constraints.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/divergent/jobs/5480806008",
+          "published_at": "2026-12-03",
+          "confidence": 0.83,
+          "reason": "Material availability constraints impacting build schedules indicate shortage-driven disruption.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_divergent_5480806008",
+          "doc_title": "Global Supply Manager",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Divergent Technologies",
+          "domain": "divergent3d.com",
+          "signal_id": "difficulty_hiring_experienced_planners",
+          "signal_name": "Difficulty hiring experienced planners",
+          "strength": "Medium-high",
+          "match_type": "indirect",
+          "evidence_quote": "Lead Global Supply Manager \u2013 IT & Indirect Procurement",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/divergent/jobs/5388745008",
+          "published_at": "2026-12-03",
+          "confidence": 0.84,
+          "reason": "Cross-posting pattern: planner role 'Lead Global Supply Manager \u2013 IT & Indirect Procurement' has remained open/reposted for 113 days (>= 90 days).",
+          "stockly_alignment": [
+            "MRP Copilot",
+            "Dashboard",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_divergent_5388745008",
+          "doc_title": "Lead Global Supply Manager \u2013 IT & Indirect Procurement",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Divergent Technologies",
+          "domain": "divergent3d.com",
+          "signal_id": "corporate_ai_initiative",
+          "signal_name": "Corporate AI initiative",
+          "strength": "Low",
+          "match_type": "indirect",
+          "evidence_quote": "Partner closely with data science, digital, and AI/automation teams to improve planning systems, reporting capabilities, automation, and analytics that support scalable business operations, including hands-on evaluation and direction of new AI-enabled tools as they become available, not just coordinating with the teams that build them.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/divergent/jobs/5317999008",
+          "published_at": "2026-12-03",
+          "confidence": 0.74,
+          "reason": "Exploring AI or digital transformation across manufacturing operations signals a corporate AI initiative.",
+          "stockly_alignment": [
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_divergent_5317999008",
+          "doc_title": "Business Operations Manager",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "canonical_key": "anduril industries",
+      "company": "Anduril Industries",
+      "aliases": [
+        "Anduril Industries"
+      ],
+      "domain": "anduril.com",
+      "location": "Ashville, Ohio, United States; Costa Mesa, California, United States",
+      "industry_naics": "336411",
+      "sic_code": null,
+      "employee_estimate": 4200,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 9.72,
+      "tier": "Warm",
+      "signal_count": 2,
+      "distinct_signal_count": 2,
+      "top_signals": [
+        "Increasing product variety",
+        "Emergency purchases / expediting"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Kanban / PFEP",
+        "MRP Copilot",
+        "Shortage Alerts",
+        "Supplier Collaboration"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-12-03",
+      "buyer_persona": "VP Operations",
+      "outreach_angle": "[job posting: \"Familiarity with developing high-tech products in a high-mix, low-volume environment\"] Noticed your SKU and BOM complexity is scaling rapidly\u2014Stockly handles high-mix multi-level BOMs on top of your ERP without adding planner headcount.",
+      "score_breakdown": {
+        "base_signal_score": 7.52,
+        "breadth_bonus": 2.2,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 9.72,
+        "final_score": 9.72,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 7.52 (2 matches across 2 distinct signals) + Breadth 2.2 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 9.72",
+        "per_signal_contributions": [
+          {
+            "signal_id": "increasing_product_variety",
+            "signal_name": "Increasing product variety",
+            "strength": "High",
+            "match_type": "direct",
+            "weight": 4.0,
+            "confidence": 0.95,
+            "recency": 1.0,
+            "recency_note": "1d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.8
+          },
+          {
+            "signal_id": "emergency_purchases_expediting",
+            "signal_name": "Emergency purchases / expediting",
+            "strength": "High",
+            "match_type": "direct",
+            "weight": 4.0,
+            "confidence": 0.93,
+            "recency": 1.0,
+            "recency_note": "1d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.72
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Anduril Industries",
+          "domain": "anduril.com",
+          "signal_id": "increasing_product_variety",
+          "signal_name": "Increasing product variety",
+          "strength": "High",
+          "match_type": "direct",
+          "evidence_quote": "Familiarity with developing high-tech products in a high-mix, low-volume environment",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://boards.greenhouse.io/andurilindustries/jobs/5271285007?gh_jid=5271285007",
+          "published_at": "2026-12-03",
+          "confidence": 0.95,
+          "reason": "Direct mention of increasing product variety in job posting.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Kanban / PFEP",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_andurilindustries_5271285007",
+          "doc_title": "2027 Product Sourcing Engineer Intern",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Anduril Industries",
+          "domain": "anduril.com",
+          "signal_id": "emergency_purchases_expediting",
+          "signal_name": "Emergency purchases / expediting",
+          "strength": "High",
+          "match_type": "direct",
+          "evidence_quote": "Order Tracking: Monitor and expedite orders to meet deadlines and production schedules.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://boards.greenhouse.io/andurilindustries/jobs/5292582007?gh_jid=5292582007",
+          "published_at": "2026-12-03",
+          "confidence": 0.93,
+          "reason": "Direct mention of emergency purchases / expediting in job posting.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Supplier Collaboration"
+          ],
+          "doc_id": "gh_andurilindustries_5292582007",
+          "doc_title": "Advanced Effects -Senior Buyer",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "canonical_key": "rocket lab",
+      "company": "Rocket Lab",
+      "aliases": [
+        "Rocket Lab"
+      ],
+      "domain": "rocketlabusa.com",
+      "location": "Long Beach, CA",
+      "industry_naics": "336414",
+      "sic_code": null,
+      "employee_estimate": 2100,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 8.7,
+      "tier": "Warm",
+      "signal_count": 3,
+      "distinct_signal_count": 3,
+      "top_signals": [
+        "Inventory reduction mandate without service compromise",
+        "ERP modernization",
+        "Corporate AI initiative"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Dashboard",
+        "ERP Sync",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-11-02",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Prepare and deliver comprehensive analysis across cost variance, absorption, production effi...\"] Noticed the mandate to improve inventory turns without hurting on-time delivery\u2014Stockly helps manufacturers cut excess stock 15-25% while keeping service levels intact.",
+      "score_breakdown": {
+        "base_signal_score": 4.3,
+        "breadth_bonus": 4.4,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 8.7,
+        "final_score": 8.7,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 4.3 (3 matches across 3 distinct signals) + Breadth 4.4 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 8.7",
+        "per_signal_contributions": [
+          {
+            "signal_id": "inventory_reduction_mandate",
+            "signal_name": "Inventory reduction mandate without service compromise",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.84,
+            "recency": 0.85,
+            "recency_note": "32d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.213
+          },
+          {
+            "signal_id": "erp_modernization",
+            "signal_name": "ERP modernization",
+            "strength": "Conditional",
+            "match_type": "direct",
+            "weight": 1.0,
+            "confidence": 0.94,
+            "recency": 0.85,
+            "recency_note": "32d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 0.799
+          },
+          {
+            "signal_id": "corporate_ai_initiative",
+            "signal_name": "Corporate AI initiative",
+            "strength": "Low",
+            "match_type": "indirect",
+            "weight": 0.5,
+            "confidence": 0.74,
+            "recency": 0.85,
+            "recency_note": "32d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 0.283
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Rocket Lab",
+          "domain": "rocketlabusa.com",
+          "signal_id": "inventory_reduction_mandate",
+          "signal_name": "Inventory reduction mandate without service compromise",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Prepare and deliver comprehensive analysis across cost variance, absorption, production efficiency, working capital, and supply-chain performance indicators.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/rocketlab/jobs/8059313003",
+          "published_at": "2026-11-02",
+          "confidence": 0.84,
+          "reason": "Mandate to improve inventory turns or balance inventory against service levels points to an inventory optimization mandate.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Dashboard"
+          ],
+          "doc_id": "gh_rocketlab_8059313003",
+          "doc_title": "Finance Manager - Manufacturing & Supply Chain",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Rocket Lab",
+          "domain": "rocketlabusa.com",
+          "signal_id": "erp_modernization",
+          "signal_name": "ERP modernization",
+          "strength": "Conditional",
+          "match_type": "direct",
+          "evidence_quote": "Exposure to AI-enabled supply chain tools, digital transformation initiatives, or ERP implementation and optimization projects.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7748984003",
+          "published_at": "2026-11-02",
+          "confidence": 0.94,
+          "reason": "Direct mention of erp modernization in job posting.",
+          "stockly_alignment": [
+            "ERP Sync",
+            "Dashboard"
+          ],
+          "doc_id": "gh_rocketlab_7748984003",
+          "doc_title": "Director of Planning & Fulfillment",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Rocket Lab",
+          "domain": "rocketlabusa.com",
+          "signal_id": "corporate_ai_initiative",
+          "signal_name": "Corporate AI initiative",
+          "strength": "Low",
+          "match_type": "indirect",
+          "evidence_quote": "Architect AI-enabled analytics frameworks to enhance operational intelligence and predictive capabilities.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/rocketlab/jobs/8059313003",
+          "published_at": "2026-11-02",
+          "confidence": 0.74,
+          "reason": "Exploring AI or digital transformation across manufacturing operations signals a corporate AI initiative.",
+          "stockly_alignment": [
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_rocketlab_8059313003",
+          "doc_title": "Finance Manager - Manufacturing & Supply Chain",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "canonical_key": "shield ai",
+      "company": "Shield AI",
+      "aliases": [
+        "Shield AI"
+      ],
+      "domain": "shield.ai",
+      "location": "Dallas, TX, US",
+      "industry_naics": "336411",
+      "sic_code": null,
+      "employee_estimate": 1100,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 5.86,
+      "tier": "Warm",
+      "signal_count": 2,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Material shortages disrupt production"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Dashboard",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-11-24",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Lead technical problem-solving activities involving manufacturing defects, dimensional nonco...\"] Noticed your team is managing material shortages impacting production schedules\u2014Stockly plugs into your ERP to flag part stockouts before they cause line-down events.",
+      "score_breakdown": {
+        "base_signal_score": 5.86,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 5.86,
+        "final_score": 5.86,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 5.86 (2 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 5.86",
+        "per_signal_contributions": [
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "direct",
+            "weight": 5.0,
+            "confidence": 0.95,
+            "recency": 1.0,
+            "recency_note": "10d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 4.75
+          },
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.83,
+            "recency": 0.85,
+            "recency_note": "78d (31-90d)",
+            "repeat_factor": 0.35,
+            "contribution": 1.111
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Shield AI",
+          "domain": "shield.ai",
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "direct",
+          "evidence_quote": "Lead technical problem-solving activities involving manufacturing defects, dimensional nonconformances, process variation, tooling issues, material shortages, and production constraints.",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/shield/1f5a81c0-ac93-40fe-b675-6da60ba95f5a",
+          "published_at": "2026-11-24",
+          "confidence": 0.95,
+          "reason": "Direct mention of material shortages disrupt production in job posting.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "ab_shield_1f5a81c0-ac93-40fe-b675-6da60ba95f5a",
+          "doc_title": "Staff Supplier Development Engineer, Munitions (6618)",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "Shield AI",
+          "domain": "shield.ai",
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "This role operates at the intersection of Manufacturing, Engineering, Supply Chain, and Program Management to ensure aircraft build schedules remain executable despite evolving designs, changing priorities, and material constraints.",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/shield/bcd5e2df-a59f-4c32-b9fd-050cb9a2d2ea",
+          "published_at": "2026-09-17",
+          "confidence": 0.83,
+          "reason": "Material availability constraints impacting build schedules indicate shortage-driven disruption.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "ab_shield_bcd5e2df-a59f-4c32-b9fd-050cb9a2d2ea",
+          "doc_title": "Senior Production Planner, Development Programs (R5277)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "canonical_key": "nortech systems",
+      "company": "NORTECH SYSTEMS INC",
+      "aliases": [
+        "NORTECH SYSTEMS INC"
+      ],
+      "domain": null,
+      "location": "Maple Grove, MN",
+      "industry_naics": "33",
+      "sic_code": "3679",
+      "employee_estimate": null,
+      "icp_status": "unverified_size",
+      "icp_reason": "Matches US Manufacturing ICP (headcount not publicly listed in source)",
+      "score": 4.86,
+      "tier": "Watch",
+      "signal_count": 2,
+      "distinct_signal_count": 2,
+      "top_signals": [
+        "Emergency purchases / expediting",
+        "Knowledge concentrated in a few employees"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Supplier Collaboration",
+        "Dashboard",
+        "MRP Copilot",
+        "Kanban / PFEP"
+      ],
+      "source_types": [
+        "sec_filing"
+      ],
+      "date_last_seen": "2026-04-15",
+      "buyer_persona": "Purchasing Manager",
+      "outreach_angle": "[sec filing: \"result in an inability to deliver products on time or at all, expedited freight, overtime pr...\"] Noticed your team relies on expediting and premium freight to protect ship dates\u2014Stockly catches supply gaps weeks earlier so buyers don't have to pay rush fees.",
+      "score_breakdown": {
+        "base_signal_score": 2.66,
+        "breadth_bonus": 2.2,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 4.86,
+        "final_score": 4.86,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 2.66 (2 matches across 2 distinct signals) + Breadth 2.2 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 4.86",
+        "per_signal_contributions": [
+          {
+            "signal_id": "emergency_purchases_expediting",
+            "signal_name": "Emergency purchases / expediting",
+            "strength": "High",
+            "match_type": "indirect",
+            "weight": 4.0,
+            "confidence": 0.85,
+            "recency": 0.45,
+            "recency_note": "233d (181-365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.377
+          },
+          {
+            "signal_id": "knowledge_concentrated_in_few_employees",
+            "signal_name": "Knowledge concentrated in a few employees",
+            "strength": "Medium-high",
+            "match_type": "direct",
+            "weight": 3.0,
+            "confidence": 0.95,
+            "recency": 0.45,
+            "recency_note": "233d (181-365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.282
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "NORTECH SYSTEMS INC",
+          "domain": null,
+          "signal_id": "emergency_purchases_expediting",
+          "signal_name": "Emergency purchases / expediting",
+          "strength": "High",
+          "match_type": "indirect",
+          "evidence_quote": "result in an inability to deliver products on time or at all, expedited freight, overtime premiums and increased component costs.",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/722313/000149315226016795/form10-ka.htm",
+          "published_at": "2026-04-15",
+          "confidence": 0.85,
+          "reason": "Using premium freight, spot buys, or dedicated expediting implies reactive supply recovery.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Supplier Collaboration"
+          ],
+          "doc_id": "sec_000149315226016795_form10-ka.htm",
+          "doc_title": "NORTECH SYSTEMS INC Form 10-K/A (2026-04-15)",
+          "is_new_since_last_run": true
+        },
+        {
+          "company": "NORTECH SYSTEMS INC",
+          "domain": null,
+          "signal_id": "knowledge_concentrated_in_few_employees",
+          "signal_name": "Knowledge concentrated in a few employees",
+          "strength": "Medium-high",
+          "match_type": "direct",
+          "evidence_quote": "institutional knowledge, and uncertainty among employees, customers, suppliers or investors.",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/722313/000149315226016795/form10-ka.htm",
+          "published_at": "2026-04-15",
+          "confidence": 0.95,
+          "reason": "Direct mention of knowledge concentrated in a few employees in sec filing.",
+          "stockly_alignment": [
+            "Dashboard",
+            "MRP Copilot",
+            "Kanban / PFEP"
+          ],
+          "doc_id": "sec_000149315226016795_form10-ka.htm",
+          "doc_title": "NORTECH SYSTEMS INC Form 10-K/A (2026-04-15)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "canonical_key": "ast spacemobile",
+      "company": "AST SpaceMobile",
+      "aliases": [
+        "AST SpaceMobile"
+      ],
+      "domain": "ast-science.com",
+      "location": "Midland, Texas, United States",
+      "industry_naics": "334220",
+      "sic_code": null,
+      "employee_estimate": 600,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 4.75,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Excess inventory and shortages coexist"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Dashboard",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-11-12",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Track inventory accuracy, inventory turns, excess inventory, obsolete inventory, and materia...\"] Saw signals that your operation is balancing excess stock alongside critical part shortages\u2014Stockly rebalances ERP inventory targets SKU by SKU so capital isn't trapped in the wrong parts.",
+      "score_breakdown": {
+        "base_signal_score": 4.75,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 4.75,
+        "final_score": 4.75,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 4.75 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 4.75",
+        "per_signal_contributions": [
+          {
+            "signal_id": "excess_inventory_and_shortages_coexist",
+            "signal_name": "Excess inventory and shortages coexist",
+            "strength": "Very high",
+            "match_type": "direct",
+            "weight": 5.0,
+            "confidence": 0.95,
+            "recency": 1.0,
+            "recency_note": "22d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 4.75
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "AST SpaceMobile",
+          "domain": "ast-science.com",
+          "signal_id": "excess_inventory_and_shortages_coexist",
+          "signal_name": "Excess inventory and shortages coexist",
+          "strength": "Very high",
+          "match_type": "direct",
+          "evidence_quote": "Track inventory accuracy, inventory turns, excess inventory, obsolete inventory, and material shortages.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://ast-science.com/company/careers/?gh_jid=4709349005",
+          "published_at": "2026-11-12",
+          "confidence": 0.95,
+          "reason": "Direct mention of excess inventory and shortages coexist in job posting.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_astspacemobile_4709349005",
+          "doc_title": "Inventory Analyst",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "canonical_key": "lucid motors",
+      "company": "Lucid Motors",
+      "aliases": [
+        "Lucid Motors"
+      ],
+      "domain": "lucidmotors.com",
+      "location": "Amsterdam, NH",
+      "industry_naics": "336110",
+      "sic_code": null,
+      "employee_estimate": 4800,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 3.73,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Material shortages disrupt production"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Dashboard",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-11-05",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Govern S&OP execution, production control, capacity, material constraints, quality containme...\"] Noticed your team is managing material shortages impacting production schedules\u2014Stockly plugs into your ERP to flag part stockouts before they cause line-down events.",
+      "score_breakdown": {
+        "base_signal_score": 3.73,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 3.73,
+        "final_score": 3.73,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 3.73 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 3.73",
+        "per_signal_contributions": [
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.83,
+            "recency": 1.0,
+            "recency_note": "29d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.735
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Lucid Motors",
+          "domain": "lucidmotors.com",
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Govern S&OP execution, production control, capacity, material constraints, quality containment and technical support priorities across functions.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://lucidmotors.com/careers/search/4839281007?gh_jid=4839281007",
+          "published_at": "2026-11-05",
+          "confidence": 0.83,
+          "reason": "Material availability constraints impacting build schedules indicate shortage-driven disruption.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_lucidmotors_4839281007",
+          "doc_title": "Manager, Powertrain Production Operations",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "canonical_key": "protolabs",
+      "company": "Protolabs",
+      "aliases": [
+        "Protolabs"
+      ],
+      "domain": "protolabs.com",
+      "location": "Maple Plain, MN",
+      "industry_naics": "332710",
+      "sic_code": null,
+      "employee_estimate": 2400,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 3.73,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Material shortages disrupt production"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Dashboard",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-11-11",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Identify capacity gaps, supply constraints, and capability needs across the supplier network...\"] Noticed your team is managing material shortages impacting production schedules\u2014Stockly plugs into your ERP to flag part stockouts before they cause line-down events.",
+      "score_breakdown": {
+        "base_signal_score": 3.73,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 3.73,
+        "final_score": 3.73,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 3.73 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 3.73",
+        "per_signal_contributions": [
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.83,
+            "recency": 1.0,
+            "recency_note": "23d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.735
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Protolabs",
+          "domain": "protolabs.com",
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Identify capacity gaps, supply constraints, and capability needs across the supplier network to support business growth and customer demand.",
+          "source_type": "job_posting",
+          "source_name": "lever",
+          "source_url": "https://jobs.lever.co/protolabs/9eda442a-780d-4108-abf5-abe9c9ac30cd",
+          "published_at": "2026-11-11",
+          "confidence": 0.83,
+          "reason": "Material availability constraints impacting build schedules indicate shortage-driven disruption.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "lv_protolabs_9eda442a-780d-4108-abf5-abe9c9ac30cd",
+          "doc_title": "Associate Supply Chain Manager",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "canonical_key": "chaos industries",
+      "company": "CHAOS Industries",
+      "aliases": [
+        "CHAOS Industries"
+      ],
+      "domain": "chaosindustries.io",
+      "location": "El Segundo, California, United States",
+      "industry_naics": "334511",
+      "sic_code": null,
+      "employee_estimate": 300,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 3.23,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Increasing product variety"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Kanban / PFEP",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-10-06",
+      "buyer_persona": "VP Operations",
+      "outreach_angle": "[job posting: \"Experience supporting high-mix, low-volume manufacturing operations.\"] Noticed your SKU and BOM complexity is scaling rapidly\u2014Stockly handles high-mix multi-level BOMs on top of your ERP without adding planner headcount.",
+      "score_breakdown": {
+        "base_signal_score": 3.23,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 3.23,
+        "final_score": 3.23,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 3.23 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 3.23",
+        "per_signal_contributions": [
+          {
+            "signal_id": "increasing_product_variety",
+            "signal_name": "Increasing product variety",
+            "strength": "High",
+            "match_type": "direct",
+            "weight": 4.0,
+            "confidence": 0.95,
+            "recency": 0.85,
+            "recency_note": "59d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 3.23
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "CHAOS Industries",
+          "domain": "chaosindustries.io",
+          "signal_id": "increasing_product_variety",
+          "signal_name": "Increasing product variety",
+          "strength": "High",
+          "match_type": "direct",
+          "evidence_quote": "Experience supporting high-mix, low-volume manufacturing operations.",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://job-boards.greenhouse.io/chaosindustries/jobs/5167269007",
+          "published_at": "2026-10-06",
+          "confidence": 0.95,
+          "reason": "Direct mention of increasing product variety in job posting.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Kanban / PFEP",
+            "MRP Copilot"
+          ],
+          "doc_id": "gh_chaosindustries_5167269007",
+          "doc_title": "Director of Supply Chain",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "canonical_key": "carbon robotics",
+      "company": "Carbon Robotics",
+      "aliases": [
+        "Carbon Robotics"
+      ],
+      "domain": "carbonrobotics.com",
+      "location": "Richland, WA",
+      "industry_naics": "333111",
+      "sic_code": null,
+      "employee_estimate": 220,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 2.92,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Increasing product variety"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Kanban / PFEP",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-11-30",
+      "buyer_persona": "VP Operations",
+      "outreach_angle": "[job posting: \"Experience supporting new product introduction and scaling manufacturing.\"] Noticed your SKU and BOM complexity is scaling rapidly\u2014Stockly handles high-mix multi-level BOMs on top of your ERP without adding planner headcount.",
+      "score_breakdown": {
+        "base_signal_score": 2.92,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 2.92,
+        "final_score": 2.92,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 2.92 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 2.92",
+        "per_signal_contributions": [
+          {
+            "signal_id": "increasing_product_variety",
+            "signal_name": "Increasing product variety",
+            "strength": "High",
+            "match_type": "indirect",
+            "weight": 4.0,
+            "confidence": 0.81,
+            "recency": 1.0,
+            "recency_note": "4d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.916
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Carbon Robotics",
+          "domain": "carbonrobotics.com",
+          "signal_id": "increasing_product_variety",
+          "signal_name": "Increasing product variety",
+          "strength": "High",
+          "match_type": "indirect",
+          "evidence_quote": "Experience supporting new product introduction and scaling manufacturing.",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/carbon-robotics/605b6d11-45e9-4453-ad48-12e891f547b9",
+          "published_at": "2026-11-30",
+          "confidence": 0.81,
+          "reason": "Scaling multi-level BOMs, ECOs, and NPIs reflects rising product variety and planning complexity.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Kanban / PFEP",
+            "MRP Copilot"
+          ],
+          "doc_id": "ab_carbon-robotics_605b6d11-45e9-4453-ad48-12e891f547b9",
+          "doc_title": "Manufacturing Engineer",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "canonical_key": "saronic technologies",
+      "company": "Saronic Technologies",
+      "aliases": [
+        "Saronic Technologies"
+      ],
+      "domain": "saronic.com",
+      "location": "Austin, TX",
+      "industry_naics": "336611",
+      "sic_code": null,
+      "employee_estimate": 700,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 2.48,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Increasing product variety"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Kanban / PFEP",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-10-29",
+      "buyer_persona": "VP Operations",
+      "outreach_angle": "[job posting: \"Support new product introductions (NPI) and production scaling efforts from a systems perspe...\"] Noticed your SKU and BOM complexity is scaling rapidly\u2014Stockly handles high-mix multi-level BOMs on top of your ERP without adding planner headcount.",
+      "score_breakdown": {
+        "base_signal_score": 2.48,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 2.48,
+        "final_score": 2.48,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 2.48 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 2.48",
+        "per_signal_contributions": [
+          {
+            "signal_id": "increasing_product_variety",
+            "signal_name": "Increasing product variety",
+            "strength": "High",
+            "match_type": "indirect",
+            "weight": 4.0,
+            "confidence": 0.81,
+            "recency": 0.85,
+            "recency_note": "36d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.479
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Saronic Technologies",
+          "domain": "saronic.com",
+          "signal_id": "increasing_product_variety",
+          "signal_name": "Increasing product variety",
+          "strength": "High",
+          "match_type": "indirect",
+          "evidence_quote": "Support new product introductions (NPI) and production scaling efforts from a systems perspective.",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/saronic/cd6ce7c6-d0f4-4383-b34a-fe3cf4c93132",
+          "published_at": "2026-10-29",
+          "confidence": 0.81,
+          "reason": "Scaling multi-level BOMs, ECOs, and NPIs reflects rising product variety and planning complexity.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Kanban / PFEP",
+            "MRP Copilot"
+          ],
+          "doc_id": "ab_saronic_cd6ce7c6-d0f4-4383-b34a-fe3cf4c93132",
+          "doc_title": "Manufacturing Systems Engineer",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "canonical_key": "bedrock robotics",
+      "company": "Bedrock Robotics",
+      "aliases": [
+        "Bedrock Robotics"
+      ],
+      "domain": "bedrockrobotics.com",
+      "location": "Lockhart, TX",
+      "industry_naics": "333120",
+      "sic_code": null,
+      "employee_estimate": 120,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 2.48,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Increasing product variety"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Kanban / PFEP",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-10-16",
+      "buyer_persona": "VP Operations",
+      "outreach_angle": "[job posting: \"Experience supporting NPI builds (EVT/DVT/PVT) and scaling production ramp\"] Noticed your SKU and BOM complexity is scaling rapidly\u2014Stockly handles high-mix multi-level BOMs on top of your ERP without adding planner headcount.",
+      "score_breakdown": {
+        "base_signal_score": 2.48,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 2.48,
+        "final_score": 2.48,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 2.48 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 2.48",
+        "per_signal_contributions": [
+          {
+            "signal_id": "increasing_product_variety",
+            "signal_name": "Increasing product variety",
+            "strength": "High",
+            "match_type": "indirect",
+            "weight": 4.0,
+            "confidence": 0.81,
+            "recency": 0.85,
+            "recency_note": "49d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.479
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Bedrock Robotics",
+          "domain": "bedrockrobotics.com",
+          "signal_id": "increasing_product_variety",
+          "signal_name": "Increasing product variety",
+          "strength": "High",
+          "match_type": "indirect",
+          "evidence_quote": "Experience supporting NPI builds (EVT/DVT/PVT) and scaling production ramp",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/bedrock-robotics/f4c2210e-f157-4392-8f32-4a9c2a9dd170",
+          "published_at": "2026-10-16",
+          "confidence": 0.81,
+          "reason": "Scaling multi-level BOMs, ECOs, and NPIs reflects rising product variety and planning complexity.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Kanban / PFEP",
+            "MRP Copilot"
+          ],
+          "doc_id": "ab_bedrock-robotics_f4c2210e-f157-4392-8f32-4a9c2a9dd170",
+          "doc_title": "Manufacturing Test Lead",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "canonical_key": "relativity space",
+      "company": "Relativity Space",
+      "aliases": [
+        "Relativity Space"
+      ],
+      "domain": "relativityspace.com",
+      "location": "Long Beach, California",
+      "industry_naics": "336414",
+      "sic_code": null,
+      "employee_estimate": 1200,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 2.27,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Difficulty hiring experienced planners"
+      ],
+      "matched_stockly_modules": [
+        "MRP Copilot",
+        "Dashboard",
+        "Inventory Optimization"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-11-11",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Global Supply Manager, Indirect\"] Saw your team has multiple planning roles open\u2014Stockly acts as an AI copilot for existing planners so new hires ramp faster and lean teams cover more SKUs.",
+      "score_breakdown": {
+        "base_signal_score": 2.27,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 2.27,
+        "final_score": 2.27,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 2.27 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 2.27",
+        "per_signal_contributions": [
+          {
+            "signal_id": "difficulty_hiring_experienced_planners",
+            "signal_name": "Difficulty hiring experienced planners",
+            "strength": "Medium-high",
+            "match_type": "indirect",
+            "weight": 3.0,
+            "confidence": 0.84,
+            "recency": 1.0,
+            "recency_note": "23d (<= 30d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.268
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Relativity Space",
+          "domain": "relativityspace.com",
+          "signal_id": "difficulty_hiring_experienced_planners",
+          "signal_name": "Difficulty hiring experienced planners",
+          "strength": "Medium-high",
+          "match_type": "indirect",
+          "evidence_quote": "Global Supply Manager, Indirect",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://boards.greenhouse.io/relativity/jobs/8782930002?gh_jid=8782930002",
+          "published_at": "2026-11-11",
+          "confidence": 0.84,
+          "reason": "Cross-posting pattern: planner role 'Global Supply Manager, Indirect' has remained open/reposted for 92 days (>= 90 days).",
+          "stockly_alignment": [
+            "MRP Copilot",
+            "Dashboard",
+            "Inventory Optimization"
+          ],
+          "doc_id": "gh_relativity_8782930002",
+          "doc_title": "Global Supply Manager, Indirect",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "canonical_key": "hp",
+      "company": "HP INC",
+      "aliases": [
+        "HP INC"
+      ],
+      "domain": null,
+      "location": "Palo Alto, CA",
+      "industry_naics": "33",
+      "sic_code": "3570",
+      "employee_estimate": null,
+      "icp_status": "unverified_size",
+      "icp_reason": "Matches US Manufacturing ICP (headcount not publicly listed in source)",
+      "score": 2.14,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Material shortages disrupt production"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Dashboard",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "sec_filing"
+      ],
+      "date_last_seen": "2025-12-10",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[sec filing: \"any statements concerning potential supply constraints, component shortages, manufacturing d...\"] Noticed your team is managing material shortages impacting production schedules\u2014Stockly plugs into your ERP to flag part stockouts before they cause line-down events.",
+      "score_breakdown": {
+        "base_signal_score": 2.14,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 2.14,
+        "final_score": 2.14,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 2.14 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 2.14",
+        "per_signal_contributions": [
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "direct",
+            "weight": 5.0,
+            "confidence": 0.95,
+            "recency": 0.45,
+            "recency_note": "359d (181-365d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.138
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "HP INC",
+          "domain": null,
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "direct",
+          "evidence_quote": "any statements concerning potential supply constraints, component shortages, manufacturing disruptions or logistics challenges",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/hpq-20251031.htm",
+          "published_at": "2025-12-10",
+          "confidence": 0.95,
+          "reason": "Direct mention of material shortages disrupt production in sec filing.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "sec_000004721725000071_hpq-20251031.htm",
+          "doc_title": "HP INC Form 10-K (2025-12-10)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "canonical_key": "turnongreen",
+      "company": "TurnOnGreen, Inc.",
+      "aliases": [
+        "TurnOnGreen, Inc."
+      ],
+      "domain": null,
+      "location": "San Jose, CA",
+      "industry_naics": "33",
+      "sic_code": "3690",
+      "employee_estimate": null,
+      "icp_status": "unverified_size",
+      "icp_reason": "Matches US Manufacturing ICP (headcount not publicly listed in source)",
+      "score": 2.14,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Material shortages disrupt production"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Dashboard",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "sec_filing"
+      ],
+      "date_last_seen": "2026-03-31",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[sec filing: \"Supply chain disruptions, component shortages, manufacturing interruptions or delays, or the...\"] Noticed your team is managing material shortages impacting production schedules\u2014Stockly plugs into your ERP to flag part stockouts before they cause line-down events.",
+      "score_breakdown": {
+        "base_signal_score": 2.14,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 2.14,
+        "final_score": 2.14,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 2.14 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 2.14",
+        "per_signal_contributions": [
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "direct",
+            "weight": 5.0,
+            "confidence": 0.95,
+            "recency": 0.45,
+            "recency_note": "248d (181-365d)",
+            "repeat_factor": 1.0,
+            "contribution": 2.138
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "TurnOnGreen, Inc.",
+          "domain": null,
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "direct",
+          "evidence_quote": "Supply chain disruptions, component shortages, manufacturing interruptions or delays, or the failure to accurately forecast customer demand, could adversely affect our ability to meet customer's demand, lead to higher costs, and adversely a",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1349706/000121465926004113/tog32026010k.htm",
+          "published_at": "2026-03-31",
+          "confidence": 0.95,
+          "reason": "Direct mention of material shortages disrupt production in sec filing.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "sec_000121465926004113_tog32026010k.htm",
+          "doc_title": "TurnOnGreen, Inc. Form 10-K (2026-03-31)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "canonical_key": "mind technology",
+      "company": "MIND TECHNOLOGY, INC",
+      "aliases": [
+        "MIND TECHNOLOGY, INC"
+      ],
+      "domain": null,
+      "location": "The Woodlands, TX",
+      "industry_naics": "33",
+      "sic_code": "3812",
+      "employee_estimate": null,
+      "icp_status": "unverified_size",
+      "icp_reason": "Matches US Manufacturing ICP (headcount not publicly listed in source)",
+      "score": 1.74,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Excess inventory and shortages coexist"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Dashboard",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "sec_filing"
+      ],
+      "date_last_seen": "2026-04-20",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[sec filing: \"These sole source and other suppliers are each subject to quality and performance issues, ma...\"] Saw signals that your operation is balancing excess stock alongside critical part shortages\u2014Stockly rebalances ERP inventory targets SKU by SKU so capital isn't trapped in the wrong parts.",
+      "score_breakdown": {
+        "base_signal_score": 1.74,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 1.74,
+        "final_score": 1.74,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 1.74 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 1.74",
+        "per_signal_contributions": [
+          {
+            "signal_id": "excess_inventory_and_shortages_coexist",
+            "signal_name": "Excess inventory and shortages coexist",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.86,
+            "recency": 0.45,
+            "recency_note": "228d (181-365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.742
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "MIND TECHNOLOGY, INC",
+          "domain": null,
+          "signal_id": "excess_inventory_and_shortages_coexist",
+          "signal_name": "Excess inventory and shortages coexist",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "These sole source and other suppliers are each subject to quality and performance issues, materials shortages, excess demand, reduction in capacity and other factors that may disrupt the flow of goods to us; thereby adversely affecting our business and customer relationships.",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/926423/000143774926012831/mind20260131_10k.htm",
+          "published_at": "2026-04-20",
+          "confidence": 0.86,
+          "reason": "Describes simultaneous slow-moving/excess stock and critical component stockouts.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "sec_000143774926012831_mind20260131_10k.htm",
+          "doc_title": "MIND TECHNOLOGY, INC Form 10-K (2026-04-20)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "canonical_key": "fortinet",
+      "company": "Fortinet, Inc.",
+      "aliases": [
+        "Fortinet, Inc."
+      ],
+      "domain": null,
+      "location": "Sunnyvale, CA",
+      "industry_naics": "33",
+      "sic_code": "3577",
+      "employee_estimate": null,
+      "icp_status": "unverified_size",
+      "icp_reason": "Matches US Manufacturing ICP (headcount not publicly listed in source)",
+      "score": 1.74,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Excess inventory and shortages coexist"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Dashboard",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "sec_filing"
+      ],
+      "date_last_seen": "2026-05-08",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[sec filing: \"We order components and finished goods from third-party manufacturers based on our forecasts...\"] Saw signals that your operation is balancing excess stock alongside critical part shortages\u2014Stockly rebalances ERP inventory targets SKU by SKU so capital isn't trapped in the wrong parts.",
+      "score_breakdown": {
+        "base_signal_score": 1.74,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 1.74,
+        "final_score": 1.74,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 1.74 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 1.74",
+        "per_signal_contributions": [
+          {
+            "signal_id": "excess_inventory_and_shortages_coexist",
+            "signal_name": "Excess inventory and shortages coexist",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.86,
+            "recency": 0.45,
+            "recency_note": "210d (181-365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.742
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Fortinet, Inc.",
+          "domain": null,
+          "signal_id": "excess_inventory_and_shortages_coexist",
+          "signal_name": "Excess inventory and shortages coexist",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "We order components and finished goods from third-party manufacturers based on our forecasts of future demand and targeted inventory levels, which exposes us to the risk of product shortages, tariffs, may result in lost sales, higher expenses and inventory excesses which may lead to inventory charges and costs related to future purchase commitments, possibly requiring us to sell our products at discounts or offer various other incentives.",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000013/ftnt-20260331.htm",
+          "published_at": "2026-05-08",
+          "confidence": 0.86,
+          "reason": "Describes simultaneous slow-moving/excess stock and critical component stockouts.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "sec_000126203926000013_ftnt-20260331.htm",
+          "doc_title": "Fortinet, Inc. Form 10-Q (2026-05-08)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "canonical_key": "arista networks",
+      "company": "Arista Networks, Inc.",
+      "aliases": [
+        "Arista Networks, Inc."
+      ],
+      "domain": null,
+      "location": "Santa Clara, CA",
+      "industry_naics": "33",
+      "sic_code": "3576",
+      "employee_estimate": null,
+      "icp_status": "unverified_size",
+      "icp_reason": "Matches US Manufacturing ICP (headcount not publicly listed in source)",
+      "score": 1.7,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Inventory reduction mandate without service compromise"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Dashboard"
+      ],
+      "source_types": [
+        "sec_filing"
+      ],
+      "date_last_seen": "2026-05-06",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[sec filing: \"These forward-looking statements include, but are not limited to statements concerning the f...\"] Noticed the mandate to improve inventory turns without hurting on-time delivery\u2014Stockly helps manufacturers cut excess stock 15-25% while keeping service levels intact.",
+      "score_breakdown": {
+        "base_signal_score": 1.7,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 1.7,
+        "final_score": 1.7,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 1.7 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 1.7",
+        "per_signal_contributions": [
+          {
+            "signal_id": "inventory_reduction_mandate",
+            "signal_name": "Inventory reduction mandate without service compromise",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.84,
+            "recency": 0.45,
+            "recency_note": "212d (181-365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.701
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Arista Networks, Inc.",
+          "domain": null,
+          "signal_id": "inventory_reduction_mandate",
+          "signal_name": "Inventory reduction mandate without service compromise",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "These forward-looking statements include, but are not limited to statements concerning the following: our ability to retain and increase sales to existing customers and attract new customers, including large and government customers; our expectation that we will derive substantially all of our product revenue from sales of our switching and routing platforms for the foreseeable future; our relationships with and expectations concerning third parties, including, but not limited to our large customers, suppliers, distributors, systems integrators, channel partners and value-added resellers; our expectations regarding the growth of our revenue, including variability in sales and revenue concentration and timing, and the development and sale of next-generation versions of our switches; our plans to continue to expand our sales force, marketing activities and relationships with channel, technology and system-level partners; our expectation that our sales and marketing expenses will increase in absolute dollars as we expand our sales and marketing efforts worldwide; our expectation that our results of operations will vary from period to period, including the potential impact on our results of operations of the timing and size of our investments to introduce new products and services and to enhance our existing platform; our expectations related to our inventory and purchase commitments; the potential impacts of tightening supply conditions and our ability to manage such supply chain constraints, particularly in the memory and silicon markets; actions we might take related to our supply of components, such as our expectation that we will continue to issue non-cancellable and non-returnable purchase orders; our expectation that our gross margin will fluctuate over time and the factors influencing such expectation; our plans to invest in the business, including in research and development; market trends, including our expectation that large system vendors will continue to combine cloud-focused hardware and software solutions as an alternative to our products; our expectation of increased competition and our ability to compete effectively; our expectation that our business will continue to be subject to new and changing legal and regulatory obligations, particularly related to AI, privacy, data protection, cybersecurity and the environment; our belief that no potential litigation-related liabilities are likely to have a material adverse effect on our financial position, results of operations or cash flows; our belief that we will not pay any cash dividends in the foreseeable future; the potential amount of capital expenditures related to our new building in Santa Clara; and our belief that our existing cash, cash equivalents and marketable securities, together with cash flow from operations, will be sufficient to meet our working capital requirements and our growth strategies for the foreseeable future.",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000078/anet-20260331.htm",
+          "published_at": "2026-05-06",
+          "confidence": 0.84,
+          "reason": "Mandate to improve inventory turns or balance inventory against service levels points to an inventory optimization mandate.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Dashboard"
+          ],
+          "doc_id": "sec_000159653226000078_anet-20260331.htm",
+          "doc_title": "Arista Networks, Inc. Form 10-Q (2026-05-06)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "canonical_key": "zoox",
+      "company": "Zoox",
+      "aliases": [
+        "Zoox"
+      ],
+      "domain": "zoox.com",
+      "location": "Foster City, CA",
+      "industry_naics": "336110",
+      "sic_code": null,
+      "employee_estimate": 2500,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 1.68,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Material shortages disrupt production"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Dashboard",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-04-28",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Drive scenario analysis and trade-off decisions related to demand changes, supply constraint...\"] Noticed your team is managing material shortages impacting production schedules\u2014Stockly plugs into your ERP to flag part stockouts before they cause line-down events.",
+      "score_breakdown": {
+        "base_signal_score": 1.68,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 1.68,
+        "final_score": 1.68,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 1.68 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 1.68",
+        "per_signal_contributions": [
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.83,
+            "recency": 0.45,
+            "recency_note": "220d (181-365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.681
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Zoox",
+          "domain": "zoox.com",
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Drive scenario analysis and trade-off decisions related to demand changes, supply constraints, capacity, inventory, and cost.",
+          "source_type": "job_posting",
+          "source_name": "lever",
+          "source_url": "https://jobs.lever.co/zoox/cb334597-ba6b-4d39-ba50-035c3a359c8e",
+          "published_at": "2026-04-28",
+          "confidence": 0.83,
+          "reason": "Material availability constraints impacting build schedules indicate shortage-driven disruption.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "lv_zoox_cb334597-ba6b-4d39-ba50-035c3a359c8e",
+          "doc_title": "Logistics & Operations Planning Manager (Sales and Operations Planning / S&OP)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "canonical_key": "gct semiconductor",
+      "company": "GCT Semiconductor Holding, Inc.",
+      "aliases": [
+        "GCT Semiconductor Holding, Inc."
+      ],
+      "domain": null,
+      "location": "San Jose, CA",
+      "industry_naics": "33",
+      "sic_code": "3674",
+      "employee_estimate": null,
+      "icp_status": "unverified_size",
+      "icp_reason": "Matches US Manufacturing ICP (headcount not publicly listed in source)",
+      "score": 1.43,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Material shortages disrupt production"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Dashboard",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "sec_filing"
+      ],
+      "date_last_seen": "2025-08-12",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[sec filing: \"the impact of component shortages, suppliers\u2019 lack of production capacity, natural disasters...\"] Noticed your team is managing material shortages impacting production schedules\u2014Stockly plugs into your ERP to flag part stockouts before they cause line-down events.",
+      "score_breakdown": {
+        "base_signal_score": 1.43,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 1.43,
+        "final_score": 1.43,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 1.43 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 1.43",
+        "per_signal_contributions": [
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "direct",
+            "weight": 5.0,
+            "confidence": 0.95,
+            "recency": 0.3,
+            "recency_note": "479d (> 365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.425
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "GCT Semiconductor Holding, Inc.",
+          "domain": null,
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "direct",
+          "evidence_quote": "the impact of component shortages, suppliers\u2019 lack of production capacity, natural disasters or pandemics on our sourcing operations and supply chain;",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1851961/000185196125000010/gcts-20250630.htm",
+          "published_at": "2025-08-12",
+          "confidence": 0.95,
+          "reason": "Direct mention of material shortages disrupt production in sec filing.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "sec_000185196125000010_gcts-20250630.htm",
+          "doc_title": "GCT Semiconductor Holding, Inc. Form 10-Q (2025-08-12)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "canonical_key": "neovolta",
+      "company": "NeoVolta Inc.",
+      "aliases": [
+        "NeoVolta Inc."
+      ],
+      "domain": null,
+      "location": "Poway, CA",
+      "industry_naics": "33",
+      "sic_code": "3690",
+      "employee_estimate": null,
+      "icp_status": "unverified_size",
+      "icp_reason": "Matches US Manufacturing ICP (headcount not publicly listed in source)",
+      "score": 1.43,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Material shortages disrupt production"
+      ],
+      "matched_stockly_modules": [
+        "Shortage Alerts",
+        "Dashboard",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "sec_filing"
+      ],
+      "date_last_seen": "2025-09-29",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[sec filing: \"of delivery failure or component shortages for the production of our products.\"] Noticed your team is managing material shortages impacting production schedules\u2014Stockly plugs into your ERP to flag part stockouts before they cause line-down events.",
+      "score_breakdown": {
+        "base_signal_score": 1.43,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 1.43,
+        "final_score": 1.43,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 1.43 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 1.43",
+        "per_signal_contributions": [
+          {
+            "signal_id": "material_shortages_disrupt_production",
+            "signal_name": "Material shortages disrupt production",
+            "strength": "Very high",
+            "match_type": "direct",
+            "weight": 5.0,
+            "confidence": 0.95,
+            "recency": 0.3,
+            "recency_note": "431d (> 365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.425
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "NeoVolta Inc.",
+          "domain": null,
+          "signal_id": "material_shortages_disrupt_production",
+          "signal_name": "Material shortages disrupt production",
+          "strength": "Very high",
+          "match_type": "direct",
+          "evidence_quote": "of delivery failure or component shortages for the production of our products.",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1748137/000168316825007304/neovolta_i10k-063025.htm",
+          "published_at": "2025-09-29",
+          "confidence": 0.95,
+          "reason": "Direct mention of material shortages disrupt production in sec filing.",
+          "stockly_alignment": [
+            "Shortage Alerts",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "sec_000168316825007304_neovolta_i10k-063025.htm",
+          "doc_title": "NeoVolta Inc. Form 10-K (2025-09-29)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "canonical_key": "plexus",
+      "company": "PLEXUS CORP",
+      "aliases": [
+        "PLEXUS CORP"
+      ],
+      "domain": null,
+      "location": "Neenah, WI",
+      "industry_naics": "33",
+      "sic_code": "3672",
+      "employee_estimate": null,
+      "icp_status": "unverified_size",
+      "icp_reason": "Matches US Manufacturing ICP (headcount not publicly listed in source)",
+      "score": 1.16,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Excess inventory and shortages coexist"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Dashboard",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "sec_filing"
+      ],
+      "date_last_seen": "2025-11-14",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[sec filing: \"These risks and uncertainties include the effects of tariffs, trade disputes, trade agreemen...\"] Saw signals that your operation is balancing excess stock alongside critical part shortages\u2014Stockly rebalances ERP inventory targets SKU by SKU so capital isn't trapped in the wrong parts.",
+      "score_breakdown": {
+        "base_signal_score": 1.16,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 1.16,
+        "final_score": 1.16,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 1.16 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 1.16",
+        "per_signal_contributions": [
+          {
+            "signal_id": "excess_inventory_and_shortages_coexist",
+            "signal_name": "Excess inventory and shortages coexist",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.86,
+            "recency": 0.3,
+            "recency_note": "385d (> 365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.161
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "PLEXUS CORP",
+          "domain": null,
+          "signal_id": "excess_inventory_and_shortages_coexist",
+          "signal_name": "Excess inventory and shortages coexist",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "These risks and uncertainties include the effects of tariffs, trade disputes, trade agreements and other trade protection measures; the effect of inflationary pressures on our costs of production, profitability, and on the economic outlook of our markets; the effects of shortages and delays in obtaining components as a result of economic cycles, natural disasters or otherwise; the risk of customer delays, changes, cancellations or forecast inaccuracies in both ongoing and new programs; the ability to realize anticipated savings from restructuring or similar actions, as well as the adequacy of related charges as compared to actual expenses; the lack of visibility of future orders, particularly in view of changing economic conditions; the economic performance of the industries, sectors and customers we serve; the outcome of litigation and regulatory investigations and proceedings, including the results of any challenges with regard to such outcomes; the effects of the volume of revenue from certain sectors or programs on our margins in particular periods; our ability to secure new customers, maintain our current customer base and deliver product on a timely basis; the risks of concentration of work for certain customers; the particular risks relative to new or recent customers, programs or services, which risks include customer and other delays, start-up costs, potential inability to execute, the establishment of appropriate terms of agreements, and the lack of a track record of order volume and timing; the effects of start-up costs of new programs and facilities or the costs associated with the closure or consolidation of facilities; possible unexpected costs and operating disruption in transitioning programs, including transitions between Company facilities; the risk that new program wins and/or customer demand may not result in the expected revenue or profitability; the fact that customer orders may not lead to long-term relationships; our ability to manage successfully and execute a complex business model characterized by high product mix and demanding quality, regulatory, and other requirements; the risks associated with excess and obsolete inventory, including the risk that inventory purchased on behalf of our customers may not be consumed or otherwise paid for by the customer, resulting in an inventory write-off; risks related to information technology systems and data security; increasing regulatory and compliance requirements; any tax law changes and related foreign jurisdiction tax developments; current or potential future barriers to the repatriation of funds that are currently held outside of the United States as a result of actions taken by other countries or otherwise; the potential effects of jurisdictional results on our taxes, tax rates, and our ability to use deferred tax assets and net operating losses; the weakness of areas of the global economy; the effect of changes in the pricing and margins of products; raw materials and component cost fluctuations; the potential effect of fluctuations in the value of the currencies in which we transact business; the effects of changes in economic conditions, political conditions and regulatory matters in the United States and in the other countries in which we do business; the potential effect of other world or local events or other events outside our control (such as the conflict between Russia and Ukraine, conflict in the Middle East, escalating tensions between China and Taiwan or China and the United States, changes in energy prices, terrorism, global health epidemics and weather events); the impact of increased competition; an inability to successfully manage human capital; changes in financial accounting standards; and other risks detailed herein and in our other Securities and Exchange Commission filings.",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/785786/000078578625000064/plxs-20250927.htm",
+          "published_at": "2025-11-14",
+          "confidence": 0.86,
+          "reason": "Describes simultaneous slow-moving/excess stock and critical component stockouts.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Dashboard",
+            "MRP Copilot"
+          ],
+          "doc_id": "sec_000078578625000064_plxs-20250927.htm",
+          "doc_title": "PLEXUS CORP Form 10-K (2025-11-14)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "canonical_key": "374water",
+      "company": "374Water Inc.",
+      "aliases": [
+        "374Water Inc."
+      ],
+      "domain": null,
+      "location": "Durham, NC",
+      "industry_naics": "33",
+      "sic_code": "3621",
+      "employee_estimate": null,
+      "icp_status": "unverified_size",
+      "icp_reason": "Matches US Manufacturing ICP (headcount not publicly listed in source)",
+      "score": 1.13,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Inventory reduction mandate without service compromise"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Dashboard"
+      ],
+      "source_types": [
+        "sec_filing"
+      ],
+      "date_last_seen": "2025-08-12",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[sec filing: \"Readers are cautioned that the statements in this Report that are not descriptions of histor...\"] Noticed the mandate to improve inventory turns without hurting on-time delivery\u2014Stockly helps manufacturers cut excess stock 15-25% while keeping service levels intact.",
+      "score_breakdown": {
+        "base_signal_score": 1.13,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 1.13,
+        "final_score": 1.13,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 1.13 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 1.13",
+        "per_signal_contributions": [
+          {
+            "signal_id": "inventory_reduction_mandate",
+            "signal_name": "Inventory reduction mandate without service compromise",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.84,
+            "recency": 0.3,
+            "recency_note": "479d (> 365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.134
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "374Water Inc.",
+          "domain": null,
+          "signal_id": "inventory_reduction_mandate",
+          "signal_name": "Inventory reduction mandate without service compromise",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "Readers are cautioned that the statements in this Report that are not descriptions of historical facts may be \u201cforward-looking statements\u201d that are subject to risks and uncertainties including, without limitation, statements regarding our business, results of operations and financial condition, our business and growth strategy, plans and prospects, our working capital levels and liquidity, including our ability to service any indebtedness and our reliance on government contracts, our relationship with significant suppliers, manufacturers and vendors, our ability to obtain new customers and retain existing significant customers, and develop, commercialize and scale our products, our research and development expenses, our timing and likelihood of success, macroeconomic, industry, market and technology trends, the governmental laws and regulations that we are subject to, potential exposure to litigation, and plans and objectives of management for future operations and results.",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/933972/000165495425009437/scwo_10q.htm",
+          "published_at": "2025-08-12",
+          "confidence": 0.84,
+          "reason": "Mandate to improve inventory turns or balance inventory against service levels points to an inventory optimization mandate.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Dashboard"
+          ],
+          "doc_id": "sec_000165495425009437_scwo_10q.htm",
+          "doc_title": "374Water Inc. Form 10-Q (2025-08-12)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 31,
+      "canonical_key": "hooker furnishings",
+      "company": "HOOKER FURNISHINGS Corp",
+      "aliases": [
+        "HOOKER FURNISHINGS Corp"
+      ],
+      "domain": null,
+      "location": "Martinsville, VA",
+      "industry_naics": "32",
+      "sic_code": "2510",
+      "employee_estimate": null,
+      "icp_status": "unverified_size",
+      "icp_reason": "Matches US Manufacturing ICP (headcount not publicly listed in source)",
+      "score": 1.13,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Inventory reduction mandate without service compromise"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Dashboard"
+      ],
+      "source_types": [
+        "sec_filing"
+      ],
+      "date_last_seen": "2025-06-13",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[sec filing: \"that reduces the need for domestic safety stock, preserves working capital, and shortens lea...\"] Noticed the mandate to improve inventory turns without hurting on-time delivery\u2014Stockly helps manufacturers cut excess stock 15-25% while keeping service levels intact.",
+      "score_breakdown": {
+        "base_signal_score": 1.13,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 1.13,
+        "final_score": 1.13,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 1.13 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 1.13",
+        "per_signal_contributions": [
+          {
+            "signal_id": "inventory_reduction_mandate",
+            "signal_name": "Inventory reduction mandate without service compromise",
+            "strength": "Very high",
+            "match_type": "indirect",
+            "weight": 5.0,
+            "confidence": 0.84,
+            "recency": 0.3,
+            "recency_note": "539d (> 365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.134
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "HOOKER FURNISHINGS Corp",
+          "domain": null,
+          "signal_id": "inventory_reduction_mandate",
+          "signal_name": "Inventory reduction mandate without service compromise",
+          "strength": "Very high",
+          "match_type": "indirect",
+          "evidence_quote": "that reduces the need for domestic safety stock, preserves working capital, and shortens lead times, and the Collected Living whole-home",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1077688/000118518525000635/hoft10q050425.htm",
+          "published_at": "2025-06-13",
+          "confidence": 0.84,
+          "reason": "Mandate to improve inventory turns or balance inventory against service levels points to an inventory optimization mandate.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Dashboard"
+          ],
+          "doc_id": "sec_000118518525000635_hoft10q050425.htm",
+          "doc_title": "HOOKER FURNISHINGS Corp Form 10-Q (2025-06-13)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 32,
+      "canonical_key": "form energy",
+      "company": "Form Energy",
+      "aliases": [
+        "Form Energy"
+      ],
+      "domain": "formenergy.com",
+      "location": "Weirton, WV",
+      "industry_naics": "335910",
+      "sic_code": null,
+      "employee_estimate": 750,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 1.02,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Difficulty hiring experienced planners"
+      ],
+      "matched_stockly_modules": [
+        "MRP Copilot",
+        "Dashboard",
+        "Inventory Optimization"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-06-02",
+      "buyer_persona": "VP Supply Chain",
+      "outreach_angle": "[job posting: \"Senior Global Supply Manager, Plastic Parts\"] Saw your team has multiple planning roles open\u2014Stockly acts as an AI copilot for existing planners so new hires ramp faster and lean teams cover more SKUs.",
+      "score_breakdown": {
+        "base_signal_score": 1.02,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 1.02,
+        "final_score": 1.02,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 1.02 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 1.02",
+        "per_signal_contributions": [
+          {
+            "signal_id": "difficulty_hiring_experienced_planners",
+            "signal_name": "Difficulty hiring experienced planners",
+            "strength": "Medium-high",
+            "match_type": "indirect",
+            "weight": 3.0,
+            "confidence": 0.84,
+            "recency": 0.45,
+            "recency_note": "185d (181-365d)",
+            "repeat_factor": 1.0,
+            "contribution": 1.021
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Form Energy",
+          "domain": "formenergy.com",
+          "signal_id": "difficulty_hiring_experienced_planners",
+          "signal_name": "Difficulty hiring experienced planners",
+          "strength": "Medium-high",
+          "match_type": "indirect",
+          "evidence_quote": "Senior Global Supply Manager, Plastic Parts",
+          "source_type": "job_posting",
+          "source_name": "ashby",
+          "source_url": "https://jobs.ashbyhq.com/formenergy/b21aad47-8221-4b84-b9b1-1fec5aa74eea",
+          "published_at": "2026-06-02",
+          "confidence": 0.84,
+          "reason": "Cross-posting pattern: planner role 'Senior Global Supply Manager, Plastic Parts' has remained open/reposted for 185 days (>= 90 days).",
+          "stockly_alignment": [
+            "MRP Copilot",
+            "Dashboard",
+            "Inventory Optimization"
+          ],
+          "doc_id": "ab_formenergy_b21aad47-8221-4b84-b9b1-1fec5aa74eea",
+          "doc_title": "Senior Global Supply Manager, Plastic Parts",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 33,
+      "canonical_key": "purple innovation",
+      "company": "Purple Innovation, Inc.",
+      "aliases": [
+        "Purple Innovation, Inc."
+      ],
+      "domain": null,
+      "location": "Lehi, UT",
+      "industry_naics": "32",
+      "sic_code": "2510",
+      "employee_estimate": null,
+      "icp_status": "unverified_size",
+      "icp_reason": "Matches US Manufacturing ICP (headcount not publicly listed in source)",
+      "score": 0.88,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "Increasing product variety"
+      ],
+      "matched_stockly_modules": [
+        "Inventory Optimization",
+        "Kanban / PFEP",
+        "MRP Copilot"
+      ],
+      "source_types": [
+        "sec_filing"
+      ],
+      "date_last_seen": "2025-07-30",
+      "buyer_persona": "VP Operations",
+      "outreach_angle": "[sec filing: \"SKU Releases in a Contract Year (as defined herein) in excess of [***] the number of Cool To...\"] Noticed your SKU and BOM complexity is scaling rapidly\u2014Stockly handles high-mix multi-level BOMs on top of your ERP without adding planner headcount.",
+      "score_breakdown": {
+        "base_signal_score": 0.88,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 0.88,
+        "final_score": 0.88,
+        "tier_cap_applied": null,
+        "formula_summary": "Base 0.88 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 0.88",
+        "per_signal_contributions": [
+          {
+            "signal_id": "increasing_product_variety",
+            "signal_name": "Increasing product variety",
+            "strength": "High",
+            "match_type": "indirect",
+            "weight": 4.0,
+            "confidence": 0.81,
+            "recency": 0.3,
+            "recency_note": "492d (> 365d)",
+            "repeat_factor": 1.0,
+            "contribution": 0.875
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Purple Innovation, Inc.",
+          "domain": null,
+          "signal_id": "increasing_product_variety",
+          "signal_name": "Increasing product variety",
+          "strength": "High",
+          "match_type": "indirect",
+          "evidence_quote": "SKU Releases in a Contract Year (as defined herein) in excess of [***] the number of Cool Touch units Customer sold to Mattress Firm",
+          "source_type": "sec_filing",
+          "source_name": "sec_edgar",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1643953/000121390025068866/ea024933101ex10-9_purple.htm",
+          "published_at": "2025-07-30",
+          "confidence": 0.81,
+          "reason": "Scaling multi-level BOMs, ECOs, and NPIs reflects rising product variety and planning complexity.",
+          "stockly_alignment": [
+            "Inventory Optimization",
+            "Kanban / PFEP",
+            "MRP Copilot"
+          ],
+          "doc_id": "sec_000121390025068866_ea024933101ex10-9_purple.htm",
+          "doc_title": "Purple Innovation, Inc. Form 10-Q (2025-07-30)",
+          "is_new_since_last_run": true
+        }
+      ]
+    },
+    {
+      "rank": 34,
+      "canonical_key": "apptronik",
+      "company": "Apptronik",
+      "aliases": [
+        "Apptronik"
+      ],
+      "domain": "apptronik.com",
+      "location": "Austin, TX",
+      "industry_naics": "333999",
+      "sic_code": null,
+      "employee_estimate": 320,
+      "icp_status": "matched",
+      "icp_reason": "Matches US Manufacturing ICP (NAICS 31-33, size & geography verified)",
+      "score": 0.8,
+      "tier": "Watch",
+      "signal_count": 1,
+      "distinct_signal_count": 1,
+      "top_signals": [
+        "ERP modernization"
+      ],
+      "matched_stockly_modules": [
+        "ERP Sync",
+        "Dashboard"
+      ],
+      "source_types": [
+        "job_posting"
+      ],
+      "date_last_seen": "2026-10-28",
+      "buyer_persona": "CIO / VP IT",
+      "outreach_angle": "[job posting: \"Lead ERP implementation, upgrade, and module rollout projects \u2014 including planning, scoping,...\"] Noticed you're modernizing your ERP stack\u2014Stockly sits cleanly on top of your ERP to deliver live shortage and inventory intelligence without waiting 18 months for full ERP maturity.",
+      "score_breakdown": {
+        "base_signal_score": 0.8,
+        "breadth_bonus": 0.0,
+        "source_diversity_bonus": 0.0,
+        "cross_source_confirmation_bonus": 0.0,
+        "raw_total": 0.8,
+        "final_score": 0.8,
+        "tier_cap_applied": "Capped at Watch: only Conditional/Low signals detected.",
+        "formula_summary": "Base 0.8 (1 matches across 1 distinct signals) + Breadth 0.0 + Source Diversity 0.0 + Cross-Source Confirmation 0.0 = 0.8 [Capped at Watch: only Conditional/Low signals detected.]",
+        "per_signal_contributions": [
+          {
+            "signal_id": "erp_modernization",
+            "signal_name": "ERP modernization",
+            "strength": "Conditional",
+            "match_type": "direct",
+            "weight": 1.0,
+            "confidence": 0.94,
+            "recency": 0.85,
+            "recency_note": "37d (31-90d)",
+            "repeat_factor": 1.0,
+            "contribution": 0.799
+          }
+        ]
+      },
+      "signals": [
+        {
+          "company": "Apptronik",
+          "domain": "apptronik.com",
+          "signal_id": "erp_modernization",
+          "signal_name": "ERP modernization",
+          "strength": "Conditional",
+          "match_type": "direct",
+          "evidence_quote": "Lead ERP implementation, upgrade, and module rollout projects \u2014 including planning, scoping, testing, cutover, hypercare, and post-go-live optimization",
+          "source_type": "job_posting",
+          "source_name": "greenhouse",
+          "source_url": "https://boards.greenhouse.io/apptronik/jobs/6212488004?gh_jid=6212488004",
+          "published_at": "2026-10-28",
+          "confidence": 0.94,
+          "reason": "Direct mention of erp modernization in job posting.",
+          "stockly_alignment": [
+            "ERP Sync",
+            "Dashboard"
+          ],
+          "doc_id": "gh_apptronik_6212488004",
+          "doc_title": "Senior Business Systems Analyst - ERP",
+          "is_new_since_last_run": true
+        }
+      ]
+    }
+  ],
+  "filtered_out_companies": [
+    {
+      "company": "Heron Power",
+      "domain": "heronpower.com",
+      "reason": "Non-US location(s) only: Scotts Valley",
+      "docs_count": 19
+    },
+    {
+      "company": "Eaton Corp plc",
+      "domain": null,
+      "reason": "Non-US location(s) only: Dublin, L2",
+      "docs_count": 1
+    },
+    {
+      "company": "CELESTICA INC",
+      "domain": null,
+      "reason": "Non-US location(s) only: Toronto, A6",
+      "docs_count": 1
+    },
+    {
+      "company": "Johnson Controls International plc",
+      "domain": null,
+      "reason": "Non-US location(s) only: Cork, L2",
+      "docs_count": 1
+    },
+    {
+      "company": "GRAPHJET TECHNOLOGY",
+      "domain": null,
+      "reason": "Non-US location(s) only: Wilayahpersekutuankuala Lumpur, N8",
+      "docs_count": 1
+    },
+    {
+      "company": "Greenland Technologies Holding Corp.",
+      "domain": null,
+      "reason": "Non-US location(s) only: Hangzhou, Zhejiang",
+      "docs_count": 1
+    },
+    {
+      "company": "PMI",
+      "domain": null,
+      "reason": "Does not match manufacturing ICP (NAICS 31-33 / manufacturing keywords)",
+      "docs_count": 1
+    },
+    {
+      "company": "Clariant",
+      "domain": null,
+      "reason": "Does not match manufacturing ICP (NAICS 31-33 / manufacturing keywords)",
+      "docs_count": 1
+    },
+    {
+      "company": "Shein",
+      "domain": null,
+      "reason": "Does not match manufacturing ICP (NAICS 31-33 / manufacturing keywords)",
+      "docs_count": 1
+    }
+  ]
+}

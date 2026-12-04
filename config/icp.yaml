@@ -1,0 +1,140 @@
+# Ideal Customer Profile (ICP) & Staffing Agency Filtering Rules
+# Every setting here is configurable by GTM without code changes.
+
+icp:
+  target_country: "US"
+  us_indicators:
+    - "united states"
+    - "usa"
+    - "u.s."
+    - ", us"
+    - "remote - us"
+    - "us remote"
+  us_states:
+    AL: "Alabama"
+    AK: "Alaska"
+    AZ: "Arizona"
+    AR: "Arkansas"
+    CA: "California"
+    CO: "Colorado"
+    CT: "Connecticut"
+    DE: "Delaware"
+    FL: "Florida"
+    GA: "Georgia"
+    HI: "Hawaii"
+    ID: "Idaho"
+    IL: "Illinois"
+    IN: "Indiana"
+    IA: "Iowa"
+    KS: "Kansas"
+    KY: "Kentucky"
+    LA: "Louisiana"
+    ME: "Maine"
+    MD: "Maryland"
+    MA: "Massachusetts"
+    MI: "Michigan"
+    MN: "Minnesota"
+    MS: "Mississippi"
+    MO: "Missouri"
+    MT: "Montana"
+    NE: "Nebraska"
+    NV: "Nevada"
+    NH: "New Hampshire"
+    NJ: "New Jersey"
+    NM: "New Mexico"
+    NY: "New York"
+    NC: "North Carolina"
+    ND: "North Dakota"
+    OH: "Ohio"
+    OK: "Oklahoma"
+    OR: "Oregon"
+    PA: "Pennsylvania"
+    RI: "Rhode Island"
+    SC: "South Carolina"
+    SD: "South Dakota"
+    TN: "Tennessee"
+    TX: "Texas"
+    UT: "Utah"
+    VT: "Vermont"
+    VA: "Virginia"
+    WA: "Washington"
+    WV: "West Virginia"
+    WI: "Wisconsin"
+    WY: "Wyoming"
+    DC: "District of Columbia"
+
+  # NAICS 31-33 corresponds to Manufacturing; SEC SIC 2000-3999 maps to NAICS 31-33
+  naics_prefixes: ["31", "32", "33"]
+  sic_min: 2000
+  sic_max: 3999
+
+  employee_min: 50
+  employee_max: 5000
+  allow_unknown_employees: true
+
+  manufacturing_keywords:
+    - "manufacturing"
+    - "factory"
+    - "plant"
+    - "assembly"
+    - "production"
+    - "aerospace"
+    - "robotics"
+    - "hardware"
+    - "semiconductor"
+    - "automotive"
+    - "battery"
+    - "machining"
+    - "fabrication"
+    - "electronics"
+    - "industrial"
+    - "propulsion"
+    - "medical device"
+    - "equipment"
+    - "materials"
+    - "packaging"
+    - "avionics"
+    - "pcba"
+    - "supply chain"
+
+  excluded_industries:
+    - "staffing agency"
+    - "recruiting firm"
+    - "executive search"
+    - "talent acquisition agency"
+    - "hospital"
+    - "clinical care"
+    - "wealth management"
+    - "insurance carrier"
+    - "restaurant chain"
+    - "food delivery"
+    - "social media"
+
+staffing_agencies:
+  known_names:
+    - "aerotek"
+    - "actalent"
+    - "randstad"
+    - "kelly services"
+    - "robert half"
+    - "manpower"
+    - "manpowergroup"
+    - "adecco"
+    - "teksystems"
+    - "aston carter"
+    - "insight global"
+    - "express employment"
+    - "belcan"
+    - "spherion"
+    - "korn ferry"
+    - "beacon hill staffing"
+    - "staffmark"
+    - "nesco resource"
+    - "judge group"
+    - "apex systems"
+    - "kforce"
+  client_extraction_patterns:
+    - '(?i)\b(?:on behalf of|for)\s+(?:our\s+)?client[,:\s]+([A-Z][A-Za-z0-9&.,\- ]{2,45}?)(?:\s+(?:is|in|located|seeking|a\s+leading)|[.,;\n])'
+    - '(?i)\bclient\s+company\s*[:\-]\s*([A-Z][A-Za-z0-9&.,\- ]{2,45}?)(?:[.,;\n]|$)'
+    - '(?i)\bpartnering\s+with\s+([A-Z][A-Za-z0-9&.,\- ]{2,45}?)\s+to\s+(?:hire|find|recruit)\b'
+  drop_unresolved: true

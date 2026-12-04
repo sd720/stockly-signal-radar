@@ -1,0 +1,676 @@
+[
+  {
+    "doc_id": "eval_01",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Apex Precision Machining Inc.",
+    "domain_hint": "apexprecision.com",
+    "location_raw": "Milwaukee, WI",
+    "title": "Senior Material Planner",
+    "text": "Apex Precision Machining Inc. manufactures aerospace hydraulic manifolds in Milwaukee, WI. As Senior Material Planner, you will prevent material shortages that disrupt production across our 4 CNC assembly cells. You will also prepare the daily shortage report for the 7:30 AM plant standup.",
+    "metadata": {"naics": "332710", "employee_estimate": 420},
+    "expected": [
+      {"signal_id": "material_shortages_disrupt_production", "match_type": "direct"},
+      {"signal_id": "manual_daily_shortage_reports", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_02",
+    "source_type": "job_posting",
+    "source_name": "ashby",
+    "company_raw": "VoltGrid Battery Systems",
+    "domain_hint": "voltgrid.com",
+    "location_raw": "Austin, TX",
+    "title": "Production Control Analyst",
+    "text": "VoltGrid manufactures utility-scale battery enclosures. You will own the morning hot list of short parts for production and reconcile supplier order acknowledgements against ERP need-by dates.",
+    "metadata": {"naics": "335910", "employee_estimate": 310},
+    "expected": [
+      {"signal_id": "manual_daily_shortage_reports", "match_type": "indirect"},
+      {"signal_id": "confirmed_dates_differ_from_requested_dates", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_03",
+    "source_type": "job_posting",
+    "source_name": "lever",
+    "company_raw": "Midwest Valve Corp",
+    "domain_hint": "midwestvalve.com",
+    "location_raw": "Cleveland, OH",
+    "title": "Continuous Improvement & Materials Lead",
+    "text": "Midwest Valve builds industrial control valves. Lead our Kanban and PFEP rollout across 3 plants. Work closely with supervisors to design point-of-use replenishment loops and two-bin systems for fasteners.",
+    "metadata": {"naics": "332911", "employee_estimate": 780},
+    "expected": [
+      {"signal_id": "pfep_or_kanban_implementation", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_04",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Harbor Robotics LLC",
+    "domain_hint": "harborrobotics.com",
+    "location_raw": "Pittsburgh, PA",
+    "title": "Materials Engineer - Lean Flow",
+    "text": "Harbor Robotics assembles autonomous warehouse tuggers. In this role you will design point-of-use replenishment loops and two-bin systems across our main assembly bays and establish line-side supermarkets.",
+    "metadata": {"naics": "333924", "employee_estimate": 260},
+    "expected": [
+      {"signal_id": "pfep_or_kanban_implementation", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_05",
+    "source_type": "sec_filing",
+    "source_name": "sec_edgar",
+    "company_raw": "Cascade Thermal Systems, Inc.",
+    "domain_hint": "cascadethermal.com",
+    "location_raw": "Portland, OR",
+    "title": "Cascade Thermal Systems Form 10-K",
+    "text": "During fiscal 2025, component shortages caused production delays at our Oregon manufacturing facility. Simultaneously, we experienced excess inventory and shortages across key electronics subassemblies, while incurring higher expedited freight costs to protect customer delivery commitments.",
+    "metadata": {"sic": "3585", "employee_estimate": 1400},
+    "expected": [
+      {"signal_id": "material_shortages_disrupt_production", "match_type": "direct"},
+      {"signal_id": "excess_inventory_and_shortages_coexist", "match_type": "direct"},
+      {"signal_id": "emergency_purchases_expediting", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_06",
+    "source_type": "sec_filing",
+    "source_name": "sec_edgar",
+    "company_raw": "Granite Aerospace Components",
+    "domain_hint": "graniteaero.com",
+    "location_raw": "Phoenix, AZ",
+    "title": "Granite Aerospace Form 10-Q",
+    "text": "Management has launched an initiative to improve inventory turns and free up working capital without sacrificing customer fill rates. Raw material availability constraints have delayed deliveries across two turbine machining lines.",
+    "metadata": {"sic": "3724", "employee_estimate": 950},
+    "expected": [
+      {"signal_id": "inventory_reduction_mandate", "match_type": "indirect"},
+      {"signal_id": "material_shortages_disrupt_production", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_07",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Prairie Ag Equipment",
+    "domain_hint": "prairieag.com",
+    "location_raw": "Des Moines, IA",
+    "title": "Buyer / Planner",
+    "text": "Prairie Ag builds precision planters. Responsibilities: chase past-due POs and tell production which jobs will slip, and work with suppliers on premium freight to protect ship dates.",
+    "metadata": {"naics": "333111", "employee_estimate": 620},
+    "expected": [
+      {"signal_id": "supplier_delays_require_manual_investigation", "match_type": "direct"},
+      {"signal_id": "emergency_purchases_expediting", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_08",
+    "source_type": "job_posting",
+    "source_name": "ashby",
+    "company_raw": "Kestrel Drone Works",
+    "domain_hint": "kestreldrones.com",
+    "location_raw": "San Diego, CA",
+    "title": "Supply Chain Planner",
+    "text": "Kestrel builds composite airframes. You will follow up on late vendor POs and communicate which work orders or customer shipments are at risk. You will also recalculate safety stock and lead times periodically inside NetSuite.",
+    "metadata": {"naics": "336411", "employee_estimate": 390},
+    "expected": [
+      {"signal_id": "supplier_delays_require_manual_investigation", "match_type": "indirect"},
+      {"signal_id": "safety_stock_and_lead_times_reviewed_periodically", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_09",
+    "source_type": "job_posting",
+    "source_name": "lever",
+    "company_raw": "NorthStar MedTech Manufacturing",
+    "domain_hint": "northstarmed.com",
+    "location_raw": "Minneapolis, MN",
+    "title": "Master Production Scheduler",
+    "text": "NorthStar manufactures surgical catheters. You will continuously re-sequence work orders and adjust the master schedule as priorities and part availability shift. Our high-mix, low-volume manufacturing environment covers 4,200 active SKUs.",
+    "metadata": {"naics": "339112", "employee_estimate": 880},
+    "expected": [
+      {"signal_id": "frequent_production_schedule_revisions", "match_type": "indirect"},
+      {"signal_id": "increasing_product_variety", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_10",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Summit Powertrain Inc",
+    "domain_hint": "summitpowertrain.com",
+    "location_raw": "Detroit, MI",
+    "title": "Inventory Optimization Specialist",
+    "text": "Summit Powertrain produces EV axles. We face an executive target to reduce inventory 20% while keeping on-time delivery above 98%. You will tune ERP planning parameters, min-max levels, and vendor lead times in spreadsheets.",
+    "metadata": {"naics": "336350", "employee_estimate": 1150},
+    "expected": [
+      {"signal_id": "inventory_reduction_mandate", "match_type": "direct"},
+      {"signal_id": "safety_stock_and_lead_times_reviewed_periodically", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_11",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Boreal Optics Corp",
+    "domain_hint": "borealoptics.com",
+    "location_raw": "Rochester, NY",
+    "title": "Supply Chain Systems Lead",
+    "text": "Boreal manufactures precision laser optics. We need help standardizing and documenting tribal planning knowledge locked in spreadsheets maintained by senior staff. We are also leading an ERP modernization and SAP S/4HANA migration.",
+    "metadata": {"naics": "333310", "employee_estimate": 540},
+    "expected": [
+      {"signal_id": "knowledge_concentrated_in_few_employees", "match_type": "indirect"},
+      {"signal_id": "erp_modernization", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_12",
+    "source_type": "job_posting",
+    "source_name": "ashby",
+    "company_raw": "Atlas Sheet Metal",
+    "domain_hint": "atlassheetmetal.com",
+    "location_raw": "Columbus, OH",
+    "title": "Expediter / Buyer",
+    "text": "Atlas Sheet Metal fabricates server racks. Responsibilities include expediting critical materials and placing emergency spot buys to prevent line stops when vendor deliveries slip.",
+    "metadata": {"naics": "332322", "employee_estimate": 290},
+    "expected": [
+      {"signal_id": "emergency_purchases_expediting", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_13",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Redwood Magnetics",
+    "domain_hint": "redwoodmagnetics.com",
+    "location_raw": "San Jose, CA",
+    "title": "Procurement Coordinator",
+    "text": "Redwood Magnetics builds industrial transformers. You will track where confirmed delivery dates differ from requested dates in Epicor and manage purchase order reschedules when vendor acknowledgements slip.",
+    "metadata": {"naics": "335311", "employee_estimate": 410},
+    "expected": [
+      {"signal_id": "confirmed_dates_differ_from_requested_dates", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_14",
+    "source_type": "job_posting",
+    "source_name": "lever",
+    "company_raw": "Keystone Packaging Corp",
+    "domain_hint": "keystonepkg.com",
+    "location_raw": "Lancaster, PA",
+    "title": "Production Scheduler",
+    "text": "Keystone manufactures thermoformed medical trays. Frequent production schedule revisions are required due to material changes and rush orders across 8 extrusion lines.",
+    "metadata": {"naics": "326199", "employee_estimate": 680},
+    "expected": [
+      {"signal_id": "frequent_production_schedule_revisions", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_15",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Veridian Electronics Mfg",
+    "domain_hint": "veridianmfg.com",
+    "location_raw": "Raleigh, NC",
+    "title": "NPI Supply Chain Manager",
+    "text": "Veridian assembles ruggedized PCBA controllers. Manage thousands of active SKUs, engineering change orders (ECOs), and custom customer configurations as our product mix expands rapidly.",
+    "metadata": {"naics": "334418", "employee_estimate": 510},
+    "expected": [
+      {"signal_id": "increasing_product_variety", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_16",
+    "source_type": "job_posting",
+    "source_name": "ashby",
+    "company_raw": "Ironwood Foundry LLC",
+    "domain_hint": "ironwoodfoundry.com",
+    "location_raw": "Birmingham, AL",
+    "title": "Material Planner (Urgent Hire)",
+    "text": "Ironwood pours ductile iron castings. Due to difficulty hiring experienced material planners in our region, we need a seasoned master scheduler with 5+ years of ERP planning expertise who can hit the ground running immediately.",
+    "metadata": {"naics": "331511", "employee_estimate": 470},
+    "expected": [
+      {"signal_id": "difficulty_hiring_experienced_planners", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_17",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Pinnacle Turbine Works",
+    "domain_hint": "pinnacleturbine.com",
+    "location_raw": "Houston, TX",
+    "title": "Materials Process Lead",
+    "text": "Pinnacle builds gas compressor packages. A key goal is reducing tribal knowledge in planning spreadsheets and replacing informal planner rules maintained by long-tenured staff with documented SOPs.",
+    "metadata": {"naics": "333912", "employee_estimate": 730},
+    "expected": [
+      {"signal_id": "knowledge_concentrated_in_few_employees", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_18",
+    "source_type": "news",
+    "source_name": "google_news",
+    "company_raw": "Horizon Cable Corp",
+    "domain_hint": "horizoncable.com",
+    "location_raw": "Charlotte, NC",
+    "title": "Horizon Cable announces corporate AI initiative for smart factories",
+    "text": "Horizon Cable Corp announced a corporate AI initiative today to explore generative AI and machine learning use cases across manufacturing and global operations over the next three years.",
+    "metadata": {"naics": "335929", "employee_estimate": 1800},
+    "expected": [
+      {"signal_id": "corporate_ai_initiative", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_19",
+    "source_type": "sec_filing",
+    "source_name": "sec_edgar",
+    "company_raw": "Beacon Industrial Controls",
+    "domain_hint": "beaconcontrols.com",
+    "location_raw": "Chicago, IL",
+    "title": "Beacon Industrial Controls Form 10-K",
+    "text": "We continue to carry elevated slow-moving stock in legacy connectors while critical assemblies await parts from semiconductor vendors. We are also transitioning legacy manufacturing sites onto a unified enterprise resource planning platform.",
+    "metadata": {"sic": "3823", "employee_estimate": 1600},
+    "expected": [
+      {"signal_id": "excess_inventory_and_shortages_coexist", "match_type": "indirect"},
+      {"signal_id": "erp_modernization", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_20",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Sierra Medical Devices",
+    "domain_hint": "sierramed.com",
+    "location_raw": "Irvine, CA",
+    "title": "Supply Chain Analyst",
+    "text": "Sierra builds diagnostic analyzers. Compile clear-to-build (CTB) spreadsheets before the morning production huddle and export ERP data into Excel to flag missing components for upcoming work orders.",
+    "metadata": {"naics": "334510", "employee_estimate": 590},
+    "expected": [
+      {"signal_id": "manual_daily_shortage_reports", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_21",
+    "source_type": "job_posting",
+    "source_name": "lever",
+    "company_raw": "Delta Automation Group",
+    "domain_hint": "deltaauto.com",
+    "location_raw": "Grand Rapids, MI",
+    "title": "Buyer / Planner",
+    "text": "Delta builds robotic welding cells. Investigate supplier delays and their impact on orders while maintaining and updating safety stock and lead times in the ERP monthly.",
+    "metadata": {"naics": "333999", "employee_estimate": 340},
+    "expected": [
+      {"signal_id": "supplier_delays_require_manual_investigation", "match_type": "direct"},
+      {"signal_id": "safety_stock_and_lead_times_reviewed_periodically", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_22",
+    "source_type": "job_posting",
+    "source_name": "ashby",
+    "company_raw": "Cobalt Propulsion",
+    "domain_hint": "cobaltpropulsion.com",
+    "location_raw": "Huntsville, AL",
+    "title": "Manufacturing Logistics Lead",
+    "text": "Cobalt builds solid rocket motor hardware. Build pull-based material replenishment, line-side supermarkets, and min-max water-spider routes to eliminate work-center starvation from missing components.",
+    "metadata": {"naics": "336415", "employee_estimate": 280},
+    "expected": [
+      {"signal_id": "pfep_or_kanban_implementation", "match_type": "indirect"},
+      {"signal_id": "material_shortages_disrupt_production", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_23",
+    "source_type": "sec_filing",
+    "source_name": "sec_edgar",
+    "company_raw": "Vanguard Fastener Corp",
+    "domain_hint": "vanguardfasteners.com",
+    "location_raw": "Rockford, IL",
+    "title": "Vanguard Fastener Form 10-Q",
+    "text": "Our 2026 operating plan targets working capital efficiency and inventory optimization to release cash while hitting 98%+ OTD. During Q2 we utilized air charters and broker buys when primary vendor deliveries slipped.",
+    "metadata": {"sic": "3452", "employee_estimate": 1100},
+    "expected": [
+      {"signal_id": "inventory_reduction_mandate", "match_type": "indirect"},
+      {"signal_id": "emergency_purchases_expediting", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_24",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Pacific Composite Structures",
+    "domain_hint": "pacificcomposites.com",
+    "location_raw": "Everett, WA",
+    "title": "Master Scheduler",
+    "text": "Pacific manufactures carbon-fiber wing spars. You will adapt shop floor schedules in real time when late materials or rush customer orders disrupt the plan and flag discrepancies between supplier committed ship dates and MRP need-by dates.",
+    "metadata": {"naics": "336413", "employee_estimate": 820},
+    "expected": [
+      {"signal_id": "frequent_production_schedule_revisions", "match_type": "indirect"},
+      {"signal_id": "confirmed_dates_differ_from_requested_dates", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_25",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Meridian Pumps Inc",
+    "domain_hint": "meridianpumps.com",
+    "location_raw": "Tulsa, OK",
+    "title": "ERP Business Analyst",
+    "text": "Meridian builds oilfield plunger pumps. Leading data cleanup, BOM migration, and MRP cutover for our Dynamics 365 rollout across three Oklahoma plants.",
+    "metadata": {"naics": "333914", "employee_estimate": 640},
+    "expected": [
+      {"signal_id": "erp_modernization", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_26",
+    "source_type": "news",
+    "source_name": "google_news",
+    "company_raw": "Titan Gearworks",
+    "domain_hint": "titangearworks.com",
+    "location_raw": "Toledo, OH",
+    "title": "Titan Gearworks faces assembly delays from alloy steel shortages",
+    "text": "Titan Gearworks reported production stoppages due to raw material shortages at its Toledo transmission plant, forcing management to rebalance excess finished goods inventory against acute bearing stockouts.",
+    "metadata": {"naics": "336350", "employee_estimate": 920},
+    "expected": [
+      {"signal_id": "material_shortages_disrupt_production", "match_type": "direct"},
+      {"signal_id": "excess_inventory_and_shortages_coexist", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_27",
+    "source_type": "job_posting",
+    "source_name": "ashby",
+    "company_raw": "Orion Laser Fab",
+    "domain_hint": "orionlaserfab.com",
+    "location_raw": "Denver, CO",
+    "title": "Senior Material Planner",
+    "text": "Orion manufactures fiber laser cutters. Must be a seasoned material planner with 5+ years of ERP planning expertise ready to hit the ground running immediately in a fast-paced MRP environment with minimal ramp time.",
+    "metadata": {"naics": "333517", "employee_estimate": 240},
+    "expected": [
+      {"signal_id": "difficulty_hiring_experienced_planners", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_28",
+    "source_type": "job_posting",
+    "source_name": "lever",
+    "company_raw": "Sterling Die Casting",
+    "domain_hint": "sterlingdie.com",
+    "location_raw": "Indianapolis, IN",
+    "title": "Materials Manager",
+    "text": "Sterling produces aluminum die castings. Responsibilities: prepare the daily shortage report, expedite critical materials from overseas foundries, and implement Kanban loops in final machining.",
+    "metadata": {"naics": "331523", "employee_estimate": 530},
+    "expected": [
+      {"signal_id": "manual_daily_shortage_reports", "match_type": "direct"},
+      {"signal_id": "emergency_purchases_expediting", "match_type": "direct"},
+      {"signal_id": "pfep_or_kanban_implementation", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_29",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Aether Avionics",
+    "domain_hint": "aetheravionics.com",
+    "location_raw": "Cedar Rapids, IA",
+    "title": "Supply Chain Transformation Lead",
+    "text": "Aether builds flight-deck displays. Explore generative AI and machine learning use cases across manufacturing and supply chain operations as part of our digital transformation roadmap.",
+    "metadata": {"naics": "334511", "employee_estimate": 710},
+    "expected": [
+      {"signal_id": "corporate_ai_initiative", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_30",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "BlueRidge Cabinetry",
+    "domain_hint": "blueridgecabinets.com",
+    "location_raw": "Asheville, NC",
+    "title": "Planning & Inventory Specialist",
+    "text": "BlueRidge manufactures custom wood cabinetry. Transitioning from batch production to configure-to-order manufacturing with shorter product lifecycles and growing multi-level BOM complexity.",
+    "metadata": {"naics": "337110", "employee_estimate": 430},
+    "expected": [
+      {"signal_id": "increasing_product_variety", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_31",
+    "source_type": "job_posting",
+    "source_name": "ashby",
+    "company_raw": "Crestline Hydraulics",
+    "domain_hint": "crestlinehyd.com",
+    "location_raw": "Waukesha, WI",
+    "title": "Supply Planner",
+    "text": "Crestline builds mobile hydraulic cylinders. You will refresh MRP master data fields such as safety stock, lot sizes, and MOQs quarterly, and reduce reliance on manual spreadsheets and institutional memory for replenishment decisions.",
+    "metadata": {"naics": "333995", "employee_estimate": 380},
+    "expected": [
+      {"signal_id": "safety_stock_and_lead_times_reviewed_periodically", "match_type": "indirect"},
+      {"signal_id": "knowledge_concentrated_in_few_employees", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_32",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Sovereign Defense Mfg",
+    "domain_hint": "sovereigndefense.com",
+    "location_raw": "Tucson, AZ",
+    "title": "Supply Chain Operations Lead",
+    "text": "Sovereign builds radar enclosures. When suppliers push out dock dates, our planners currently have to dig through email chains and manually trace which downstream shop orders are exposed, while keeping emergency air cargo on standby for late fasteners.",
+    "metadata": {"naics": "334511", "employee_estimate": 620},
+    "expected": [
+      {"signal_id": "supplier_delays_require_manual_investigation", "match_type": "indirect"},
+      {"signal_id": "emergency_purchases_expediting", "match_type": "indirect"}
+    ],
+    "note": "Hard paraphrased indirect phrasing without standard 'past-due POs' or 'premium freight' keywords."
+  },
+  {
+    "doc_id": "eval_33",
+    "source_type": "sec_filing",
+    "source_name": "sec_edgar",
+    "company_raw": "Lumenex Semiconductor Equipment",
+    "domain_hint": "lumenexsemi.com",
+    "location_raw": "Fremont, CA",
+    "title": "Lumenex Form 10-K",
+    "text": "We have initiated a broad inventory reduction program while maintaining customer fill rates, targeting a 15% decrease in days inventory on hand. We are also expanding our product variety across wafer inspection platforms.",
+    "metadata": {"sic": "3559", "employee_estimate": 1350},
+    "expected": [
+      {"signal_id": "inventory_reduction_mandate", "match_type": "direct"},
+      {"signal_id": "increasing_product_variety", "match_type": "direct"}
+    ]
+  },
+  {
+    "doc_id": "eval_34",
+    "source_type": "job_posting",
+    "source_name": "lever",
+    "company_raw": "Valence Motion Systems",
+    "domain_hint": "valencemotion.com",
+    "location_raw": "Boston, MA",
+    "title": "Procurement Specialist",
+    "text": "Valence builds servo actuators. Continuously update ERP delivery dates based on vendor acknowledgement exceptions and audit supplier order confirmations against MRP due dates.",
+    "metadata": {"naics": "335312", "employee_estimate": 210},
+    "expected": [
+      {"signal_id": "confirmed_dates_differ_from_requested_dates", "match_type": "indirect"}
+    ]
+  },
+  {
+    "doc_id": "eval_35",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Monolith Steel Fabricators",
+    "domain_hint": "monolithsteel.com",
+    "location_raw": "Pittsburgh, PA",
+    "title": "CNC Machinist II (Negative - No Signal)",
+    "text": "Monolith Steel Fabricators builds structural steel assemblies. Operate 5-axis CNC milling centers, inspect first-article tolerances with micrometers, maintain shop floor 5S cleanliness, and follow OSHA lockout/tagout safety procedures.",
+    "metadata": {"naics": "332312", "employee_estimate": 310},
+    "expected": []
+  },
+  {
+    "doc_id": "eval_36",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Monolith Steel Fabricators",
+    "domain_hint": "monolithsteel.com",
+    "location_raw": "Pittsburgh, PA",
+    "title": "HR Generalist (Negative - No Signal)",
+    "text": "Manage employee onboarding, benefits administration, payroll processing in ADP, and annual performance reviews for our Pittsburgh manufacturing facility.",
+    "metadata": {"naics": "332312", "employee_estimate": 310},
+    "expected": []
+  },
+  {
+    "doc_id": "eval_37",
+    "source_type": "job_posting",
+    "source_name": "ashby",
+    "company_raw": "CloudPulse SaaS Inc",
+    "domain_hint": "cloudpulse.io",
+    "location_raw": "San Francisco, CA",
+    "title": "Agile Delivery Manager (Negative - Non-Manufacturing SaaS)",
+    "text": "CloudPulse is a B2B SaaS observability startup. You will run our engineering Kanban board in Jira, manage sprint velocity, and coordinate corporate AI initiative demos for enterprise software buyers.",
+    "metadata": {"naics": "541511", "employee_estimate": 180},
+    "expected": [],
+    "note": "Non-manufacturing SaaS company using 'Kanban' (software agile) and 'AI initiative'."
+  },
+  {
+    "doc_id": "eval_38",
+    "source_type": "job_posting",
+    "source_name": "lever",
+    "company_raw": "Mercy Regional Hospital",
+    "domain_hint": "mercyregional.org",
+    "location_raw": "Kansas City, MO",
+    "title": "Clinical Supply Coordinator (Negative - Non-Manufacturing Healthcare)",
+    "text": "Mercy Regional Hospital is a 400-bed acute care hospital. Maintain surgical supply closets, manage nurse staffing shortages on evening shifts, and coordinate linen inventory.",
+    "metadata": {"naics": "622110", "employee_estimate": 2400},
+    "expected": []
+  },
+  {
+    "doc_id": "eval_39",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Aerotek Staffing",
+    "domain_hint": "aerotek.com",
+    "location_raw": "Columbus, OH",
+    "title": "Material Planner (Negative - Unresolved Staffing Agency)",
+    "text": "Aerotek is hiring a Material Planner on a 6-month contract-to-hire basis to support a confidential manufacturing facility in Ohio with daily shortage tracking and vendor follow-up.",
+    "metadata": {"employee_estimate": 5000},
+    "expected": [],
+    "note": "Staffing agency without named client must be dropped."
+  },
+  {
+    "doc_id": "eval_40",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Sunbelt Precision Plastics",
+    "domain_hint": "sunbeltplastics.com",
+    "location_raw": "Dallas, TX",
+    "title": "Plant Maintenance Technician (Negative - No Signal)",
+    "text": "Perform preventive maintenance on injection molding presses, troubleshoot hydraulic pumps and PLC wiring, and log completed work orders in our CMMS system.",
+    "metadata": {"naics": "326199", "employee_estimate": 280},
+    "expected": []
+  },
+  {
+    "doc_id": "eval_41",
+    "source_type": "job_posting",
+    "source_name": "ashby",
+    "company_raw": "FreshMart Grocery Chain",
+    "domain_hint": "freshmart.com",
+    "location_raw": "Atlanta, GA",
+    "title": "Store Replenishment Lead (Negative - Retail Non-Manufacturing)",
+    "text": "FreshMart operates 140 retail grocery supermarkets. Audit produce shelf availability, reduce dairy spoilage, and coordinate DSD vendor store deliveries.",
+    "metadata": {"naics": "445110", "employee_estimate": 4000},
+    "expected": []
+  },
+  {
+    "doc_id": "eval_42",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "EuroTech Automation GmbH",
+    "domain_hint": "eurotech-auto.de",
+    "location_raw": "Munich, Germany",
+    "title": "Material Planner (Negative - Outside US ICP)",
+    "text": "EuroTech manufactures packaging machinery in Munich, Germany. Prepare daily shortage reports and expedite critical materials for European assembly plants.",
+    "metadata": {"naics": "333993", "employee_estimate": 600},
+    "expected": [],
+    "note": "Outside US geography ICP."
+  },
+  {
+    "doc_id": "eval_43",
+    "source_type": "job_posting",
+    "source_name": "lever",
+    "company_raw": "Cascade Milling Co",
+    "domain_hint": "cascademilling.com",
+    "location_raw": "Spokane, WA",
+    "title": "Quality Assurance Inspector (Negative - No Signal)",
+    "text": "Inspect incoming raw bar stock certifications, calibrate CMM probes, write non-conformance reports (NCRs), and support ISO 9001 internal audits.",
+    "metadata": {"naics": "332710", "employee_estimate": 190},
+    "expected": []
+  },
+  {
+    "doc_id": "eval_44",
+    "source_type": "news",
+    "source_name": "google_news",
+    "company_raw": "SilverLine FinTech",
+    "domain_hint": "silverlinefin.com",
+    "location_raw": "New York, NY",
+    "title": "SilverLine FinTech raises Series B for payment rails (Negative - Non-Manufacturing)",
+    "text": "SilverLine FinTech raised $40M to expand commercial payment APIs and treasury workflows for CFOs.",
+    "metadata": {"naics": "522320", "employee_estimate": 140},
+    "expected": []
+  },
+  {
+    "doc_id": "eval_45",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Oakridge Furniture Works",
+    "domain_hint": "oakridgefurniture.com",
+    "location_raw": "Grand Rapids, MI",
+    "title": "Warehouse Forklift Operator (Negative - No Signal)",
+    "text": "Load and unload LTL freight trailers, stage finished goods pallets in shipping bays, scan barcodes with RF guns, and maintain clean aisleways.",
+    "metadata": {"naics": "337211", "employee_estimate": 350},
+    "expected": []
+  },
+  {
+    "doc_id": "eval_46",
+    "source_type": "job_posting",
+    "source_name": "ashby",
+    "company_raw": "Peak Performance Staffing",
+    "domain_hint": "peakstaff.com",
+    "location_raw": "Charlotte, NC",
+    "title": "Supply Chain Coordinator (Negative - Unresolved Staffing)",
+    "text": "Peak Performance Staffing is recruiting a Supply Chain Coordinator for a client in North Carolina to monitor open POs and update Excel trackers.",
+    "metadata": {"employee_estimate": 800},
+    "expected": []
+  },
+  {
+    "doc_id": "eval_47",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Vector CNC Systems",
+    "domain_hint": "vectorcnc.com",
+    "location_raw": "Cincinnati, OH",
+    "title": "Materials & ERP Coordinator",
+    "text": "Vector builds 5-axis machining centers. Note: we are migrating to Epicor next quarter and currently keep safety buffers flat year-round rather than reviewing them, while our planners still juggle a daily morning parts crunch before the floor shift starts.",
+    "metadata": {"naics": "333517", "employee_estimate": 480},
+    "expected": [
+      {"signal_id": "erp_modernization", "match_type": "direct"},
+      {"signal_id": "manual_daily_shortage_reports", "match_type": "indirect"}
+    ],
+    "note": "Tricky phrasing: explicitly says 'keep safety buffers flat rather than reviewing them' (negated safety stock signal!) plus informal 'morning parts crunch'."
+  },
+  {
+    "doc_id": "eval_48",
+    "source_type": "job_posting",
+    "source_name": "greenhouse",
+    "company_raw": "Redstone Industrial Valves",
+    "domain_hint": "redstonevalves.com",
+    "location_raw": "Baton Rouge, LA",
+    "title": "Production Planner",
+    "text": "Redstone manufactures API gate valves. Work with engineering to maintain BOM accuracy in SAP and coordinate weekly production meetings with assembly leads.",
+    "metadata": {"naics": "332911", "employee_estimate": 390},
+    "expected": [],
+    "note": "Routine manufacturing planner job with no buying pain signal (just standard SAP BOM maintenance)."
+  }
+]
