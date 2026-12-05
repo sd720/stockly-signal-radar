@@ -47,6 +47,11 @@ def health():
     return {"status": "ok", "service": "stockly-signal-radar"}
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return Response(status_code=204)
+
+
 @app.get("/api/config/signals")
 def get_signals_config():
     return {"signals": [s.model_dump() for s in load_signals()]}

@@ -5,6 +5,7 @@ import type { CompanyRecord } from '../types';
 interface CompanyTableProps {
   companies: CompanyRecord[];
   selectedKey: string | null;
+  compact?: boolean;
   onSelect: (company: CompanyRecord) => void;
 }
 
@@ -23,6 +24,7 @@ const SOURCE_LABELS: Record<string, string> = {
 export const CompanyTable: React.FC<CompanyTableProps> = ({
   companies,
   selectedKey,
+  compact = false,
   onSelect,
 }) => {
   if (companies.length === 0) {
@@ -47,8 +49,8 @@ export const CompanyTable: React.FC<CompanyTableProps> = ({
               <th className="py-2.5 px-3 w-24">Tier</th>
               <th className="py-2.5 px-3 w-24 text-right">Score</th>
               <th className="py-2.5 px-3">Top Buying Signals</th>
-              <th className="py-2.5 px-3">Stockly Alignment</th>
-              <th className="py-2.5 px-3 w-28">Last Seen</th>
+              {!compact && <th className="py-2.5 px-3">Stockly Alignment</th>}
+              {!compact && <th className="py-2.5 px-3 w-28">Last Seen</th>}
               <th className="py-2.5 px-3 w-8"></th>
             </tr>
           </thead>
@@ -129,21 +131,25 @@ export const CompanyTable: React.FC<CompanyTableProps> = ({
                       ))}
                     </div>
                   </td>
-                  <td className="py-3 px-3">
-                    <div className="flex flex-wrap gap-1">
-                      {c.matched_stockly_modules.slice(0, 3).map((mod) => (
-                        <span
-                          key={mod}
-                          className="inline-block text-[11px] font-medium px-2 py-0.5 rounded bg-blue-50 text-blue-700"
-                        >
-                          {mod}
-                        </span>
-                      ))}
-                    </div>
-                  </td>
-                  <td className="py-3 px-3 font-mono-num text-xs text-slate-500">
-                    {c.date_last_seen || '—'}
-                  </td>
+                  {!compact && (
+                    <td className="py-3 px-3">
+                      <div className="flex flex-wrap gap-1">
+                        {c.matched_stockly_modules.slice(0, 3).map((mod) => (
+                          <span
+                            key={mod}
+                            className="inline-block text-[11px] font-medium px-2 py-0.5 rounded bg-blue-50 text-blue-700"
+                          >
+                            {mod}
+                          </span>
+                        ))}
+                      </div>
+                    </td>
+                  )}
+                  {!compact && (
+                    <td className="py-3 px-3 font-mono-num text-xs text-slate-500">
+                      {c.date_last_seen || '—'}
+                    </td>
+                  )}
                   <td className="py-3 px-2 text-slate-400">
                     <ChevronRight className="w-4 h-4" />
                   </td>

@@ -281,6 +281,7 @@ export function App() {
                 <CompanyTable
                   companies={filteredCompanies}
                   selectedKey={selectedCompany?.canonical_key || null}
+                  compact={Boolean(selectedCompany)}
                   onSelect={(c) => setSelectedCompany(c)}
                 />
               </div>
