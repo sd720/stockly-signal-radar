@@ -1,25 +1,45 @@
 from __future__ import annotations
 
+import hashlib
 import html
 import re
 import time
 import warnings
 from abc import ABC, abstractmethod
+from pathlib import Path
 from typing import Any, Optional
 
 import httpx
 from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 
+from backend.cache import CACHE_DIR, DocumentCache, RobotsChecker
+from backend.models import RawDocument, SourceRunStats
+
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
-from backend.cache import DocumentCache, RobotsChecker
-from backend.models import RawDocument, SourceRunStats
+_TEXT_MEM_CACHE: dict[str, str] = {}
 
 
 def clean_html_to_text(raw_html: str) -> str:
-    """Convert HTML or escaped HTML into clean sentence-friendly plain text."""
+    """Convert HTML or escaped HTML into clean sentence-friendly plain text (cached for large docs)."""
     if not raw_html:
         return ""
+    digest = hashlib.sha256(raw_html.encode("utf-8", errors="ignore")).hexdigest()[:24]
+    if digest in _TEXT_MEM_CACHE:
+        return _TEXT_MEM_CACHE[digest]
+
+    disk_path: Optional[Path] = None
+    if len(raw_html) > 2_000:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        disk_path = CACHE_DIR / f"txt_{digest}.txt"
+        if disk_path.exists():
+            try:
+                cached_txt = disk_path.read_text(encoding="utf-8")
+                _TEXT_MEM_CACHE[digest] = cached_txt
+                return cached_txt
+            except Exception:
+                pass
+
     unescaped = html.unescape(raw_html)
     soup = BeautifulSoup(unescaped, "lxml")
     for tag in soup(["script", "style", "noscript", "ix:header", "ix:hidden"]):
@@ -36,7 +56,14 @@ def clean_html_to_text(raw_html: str) -> str:
         if "fasb.org/" in norm or "xbrl.org/" in norm or "sec.gov/dei/" in norm:
             continue
         cleaned_lines.append(norm)
-    return "\n".join(cleaned_lines)
+    result = "\n".join(cleaned_lines)
+    _TEXT_MEM_CACHE[digest] = result
+    if disk_path is not None:
+        try:
+            disk_path.write_text(result, encoding="utf-8")
+        except Exception:
+            pass
+    return result
 
 
 class BaseConnector(ABC):

@@ -74,7 +74,7 @@ export function App() {
           sources: params.sources,
           use_cache: params.useCache,
           use_llm: params.useLlm,
-          max_docs_per_source: 250,
+          max_docs_per_source: 700,
           only_new: params.mode === 'scheduled_incremental',
         }),
       });

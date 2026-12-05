@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 import json
 import os
 from pathlib import Path
@@ -24,10 +25,23 @@ from backend.storage import ScanStorage
 
 load_dotenv(PROJECT_ROOT / ".env")
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        from backend.detection.semantic_local import LocalEmbeddingClassifier
+
+        LocalEmbeddingClassifier._get_model()
+    except Exception:
+        pass
+    yield
+
+
 app = FastAPI(
     title="Stockly Signal Radar API",
     description="AI-powered GTM buying-signal radar for manufacturing ERP supply planning (Analytos Labs).",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(

@@ -110,6 +110,12 @@ class SignalRadarOrchestrator:
         detector = SignalDetectionPipeline(signals)
         scorer = SignalScorer(scoring_cfg)
 
+        # Pre-batch all operational sentences in one pass for local MiniLM embeddings
+        if req.use_llm and not detector.llm_client.is_llm_available:
+            detector.indirect_detector.local_embedder.precompute_for_docs(
+                [d.text for d in docs_to_process]
+            )
+
         company_records: list[CompanyRecord] = []
         filtered_out: list[dict] = []
 

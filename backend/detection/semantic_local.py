@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import logging
 import re
-from typing import Optional
+from typing import Any, Optional
 
 from backend.models import SignalDefinition
 
@@ -31,6 +31,7 @@ class LocalEmbeddingClassifier:
 
     _shared_model = None
     _model_load_attempted = False
+    _sent_emb_cache: dict[str, Any] = {}
 
     def __init__(self, signals: list[SignalDefinition], threshold: float = 0.64) -> None:
         self.signals = signals
@@ -87,6 +88,37 @@ class LocalEmbeddingClassifier:
             return True
         return any(t in sl for t in ("purchase order", "safety stock", "lead time", "working capital", "air cargo", "two-bin"))
 
+    def precompute_for_docs(self, texts: list[str]) -> None:
+        """Batch-encode all operational sentences across a scan in a single forward pass."""
+        model = self._ensure_cue_embeddings()
+        if model is None:
+            return
+        from backend.detection.grounding import split_sentences_with_spans
+
+        all_sents: list[str] = []
+        seen: set[str] = set()
+        for txt in texts:
+            for s, _, _ in split_sentences_with_spans(txt or ""):
+                if (
+                    s not in seen
+                    and s not in self._sent_emb_cache
+                    and 28 <= len(s) <= 450
+                    and self._has_ops_context(s)
+                    and not any(neg in s.lower() for neg in NEGATION_CUES)
+                ):
+                    seen.add(s)
+                    all_sents.append(s)
+        if not all_sents:
+            return
+        new_embs = model.encode(
+            all_sents,
+            batch_size=64,
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )
+        for s, emb in zip(all_sents, new_embs):
+            self._sent_emb_cache[s] = emb
+
     def classify_sentences(
         self,
         sentences: list[str],
@@ -110,11 +142,19 @@ class LocalEmbeddingClassifier:
 
         from sentence_transformers import util
 
-        sent_embs = model.encode(
-            candidates,
-            normalize_embeddings=True,
-            show_progress_bar=False,
-        )
+        uncached = [s for s in candidates if s not in self._sent_emb_cache]
+        if uncached:
+            new_embs = model.encode(
+                uncached,
+                batch_size=64,
+                normalize_embeddings=True,
+                show_progress_bar=False,
+            )
+            for s, emb in zip(uncached, new_embs):
+                self._sent_emb_cache[s] = emb
+
+        import torch
+        sent_embs = torch.stack([torch.as_tensor(self._sent_emb_cache[s]) for s in candidates])
         sim_matrix = util.cos_sim(sent_embs, self._cue_embeddings)
 
         best_per_signal: dict[str, tuple[str, float, str]] = {}
