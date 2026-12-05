@@ -7,6 +7,7 @@ from typing import Any, Callable, Optional
 
 from backend.detection.grounding import split_sentences_with_spans, verify_quote_in_source
 from backend.detection.llm_client import LLMUsage, SignalLLMClient
+from backend.detection.semantic_local import LocalEmbeddingClassifier
 from backend.models import RawDocument, SignalDefinition, SignalMatch
 
 
@@ -167,13 +168,14 @@ def _build_local_indirect_rules() -> dict[str, list[tuple[Callable[[str], bool],
 
 
 class IndirectSignalDetector:
-    """Hybrid indirect signal classifier: optional LLM + local semantic engine + cross-posting pattern detector."""
+    """Hybrid indirect signal classifier: LLM + local MiniLM embeddings + phrase cues + cross-posting patterns."""
 
     def __init__(self, signals: list[SignalDefinition], llm_client: Optional[SignalLLMClient] = None) -> None:
         self.signals = signals
         self.sig_map = {s.id: s for s in signals}
         self.llm_client = llm_client or SignalLLMClient()
         self.rules = _build_local_indirect_rules()
+        self.local_embedder = LocalEmbeddingClassifier(signals)
 
     def _select_candidate_excerpt(self, text: str, max_chars: int = 3800) -> str:
         """Keep operational/supply-chain sentences to keep LLM token usage lean & focused."""
@@ -245,7 +247,36 @@ class IndirectSignalDetector:
                                 doc_title=doc.title,
                             )
 
-        # 2. Optional LLM classification on high-signal operational documents
+        # 2. Local MiniLM neural semantic pass (runs offline with zero API keys, generalizes to paraphrases & new YAML signals)
+        if not (use_llm and self.llm_client.is_llm_available):
+            skip_ids = set(already_direct_ids) | set(matches.keys())
+            sent_texts = [s for s, _, _ in sentences]
+            for sig_id, sent, conf, reason in self.local_embedder.classify_sentences(sent_texts, skip_ids):
+                verified = verify_quote_in_source(sent, text)
+                if not verified:
+                    rejected_quotes += 1
+                    continue
+                sig = self.sig_map[sig_id]
+                matches[sig_id] = SignalMatch(
+                    company=company_name,
+                    domain=domain,
+                    signal_id=sig.id,
+                    signal_name=sig.name,
+                    strength=sig.strength,
+                    match_type="indirect",
+                    evidence_quote=verified,
+                    source_type=doc.source_type,
+                    source_name=doc.source_name,
+                    source_url=doc.source_url,
+                    published_at=doc.published_at,
+                    confidence=conf,
+                    reason=reason,
+                    stockly_alignment=list(sig.stockly_modules),
+                    doc_id=doc.doc_id,
+                    doc_title=doc.title,
+                )
+
+        # 3. Optional external LLM classification on high-signal operational documents
         if use_llm and self.llm_client.is_llm_available:
             excerpt = self._select_candidate_excerpt(text)
             if len(excerpt) >= 80:

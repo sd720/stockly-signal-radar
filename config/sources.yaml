@@ -251,6 +251,32 @@ sec_edgar:
   rate_limit_rps: 5.0
   max_filings_per_scan: 85
   forms: ["10-K", "10-Q"]
+  cross_source_ciks:
+    - cik: "0001819994"
+      company: "Rocket Lab"
+      domain: "rocketlabusa.com"
+      sic: "3760"
+      employees: 2100
+    - cik: "0001811210"
+      company: "Lucid Motors"
+      domain: "lucidmotors.com"
+      sic: "3711"
+      employees: 4800
+    - cik: "0001443669"
+      company: "Protolabs"
+      domain: "protolabs.com"
+      sic: "3440"
+      employees: 2400
+    - cik: "0001777393"
+      company: "ChargePoint"
+      domain: "chargepoint.com"
+      sic: "3690"
+      employees: 1400
+    - cik: "0001780312"
+      company: "AST SpaceMobile"
+      domain: "ast-science.com"
+      sic: "3663"
+      employees: 600
   queries:
     - '"material shortages" OR "component shortages"'
     - '"safety stock" OR "lead times" "inventory"'

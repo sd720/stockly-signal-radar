@@ -26,23 +26,44 @@ BOILERPLATE_PHRASES = [
 ]
 
 
-def _extract_relevant_paragraphs(text: str, keywords: list[str], max_chars: int = 5500) -> str:
-    """Keep substantive operational paragraphs from 10-K/10-Q filings, skipping Safe Harbor boilerplate."""
+HIGH_PAIN_KEYWORDS = [
+    "shortage", "shortages", "expedit", "safety stock", "excess inventory",
+    "obsolete", "supplier delay", "supply constraint", "working capital",
+    "inventory turns", "disruption", "disruptions", "kanban", "pfep",
+    "stockout", "lead time", "lead times", "erp",
+]
+
+
+def _extract_relevant_paragraphs(text: str, keywords: list[str], max_chars: int = 7500) -> str:
+    """Keep highest-signal operational paragraphs from 10-K/10-Q filings, skipping Safe Harbor boilerplate."""
     paragraphs = [p.strip() for p in re.split(r"\n+", text) if len(p.strip()) >= 50]
-    matched: list[str] = []
+    scored: list[tuple[int, int, str]] = []
     seen: set[str] = set()
-    for p in paragraphs:
+    for idx, p in enumerate(paragraphs):
+        if p in seen:
+            continue
         pl = p.lower()
         if any(bp in pl for bp in BOILERPLATE_PHRASES):
             continue
-        if any(kw in pl for kw in keywords):
-            if p not in seen:
-                seen.add(p)
-                matched.append(p)
-        if sum(len(x) for x in matched) >= max_chars:
-            break
-    if matched:
-        return "\n".join(matched)
+        hi_hits = sum(1 for kw in HIGH_PAIN_KEYWORDS if kw in pl)
+        gen_hits = sum(1 for kw in keywords if kw in pl)
+        score = hi_hits * 4 + gen_hits
+        if score > 0:
+            seen.add(p)
+            scored.append((score, idx, p))
+
+    if scored:
+        scored.sort(key=lambda x: (-x[0], x[1]))
+        chosen: list[tuple[int, str]] = []
+        total = 0
+        for _, idx, p in scored:
+            chosen.append((idx, p))
+            total += len(p) + 1
+            if total >= max_chars:
+                break
+        chosen.sort(key=lambda x: x[0])
+        return "\n".join(p for _, p in chosen)
+
     substantive = [p for p in paragraphs if not any(bp in p.lower() for bp in BOILERPLATE_PHRASES)]
     return "\n".join(substantive[:12])[:max_chars]
 
@@ -97,7 +118,65 @@ class SecEdgarConnector(BaseConnector):
             "location": loc,
             "domain": domain,
             "tickers": payload.get("tickers") or [],
+            "recent": (payload.get("filings") or {}).get("recent") or {},
         }
+
+    @staticmethod
+    def _extract_employee_count(plain_text: str) -> Optional[int]:
+        patterns = [
+            r"(?i)(?:headcount\s+was|comprise|approximately|about|roughly|total\s+of|employed|had|employ|employs)\s+([\d,]{2,7})\s+(?:full[- ]time\s+(?:and\s+part[- ]time\s+)?|global\s+|total\s+)?(?:employees|individuals|associates|team\s+members|personnel|people)",
+            r"(?i)\b([\d,]{2,7})\s+(?:full[- ]time\s+)?employees,\s+(?:of\s+whom|including)",
+            r"(?i)workforce\s+(?:of|totaled|consisted\s+of)\s+(?:approximately\s+)?([\d,]{2,7})\s+(?:employees|people|associates)",
+        ]
+        for pat in patterns:
+            m = re.search(pat, plain_text)
+            if m:
+                try:
+                    val = int(m.group(1).replace(",", ""))
+                    if 5 <= val <= 2_000_000:
+                        return val
+                except Exception:
+                    pass
+        return None
+
+    def _resolve_10k_employee_count(
+        self,
+        cik: str,
+        meta: dict,
+        use_cache: bool,
+        stats: SourceRunStats,
+    ) -> Optional[int]:
+        """When a hit came from a 10-Q or Exhibit, check the latest 10-K in submissions for headcount."""
+        cik10 = cik.zfill(10)
+        cached_emp = self.cache.get(self.name, f"emp10k_{cik10}")
+        if use_cache and cached_emp is not None:
+            return cached_emp.get("payload")
+
+        recent = meta.get("recent") or {}
+        forms = recent.get("form") or []
+        adshs = recent.get("accessionNumber") or []
+        pdocs = recent.get("primaryDocument") or []
+        emp_val: Optional[int] = None
+        for idx, form in enumerate(forms):
+            if form in ("10-K", "10-K/A") and idx < len(adshs) and idx < len(pdocs):
+                adsh_nodash = adshs[idx].replace("-", "")
+                pdoc = pdocs[idx]
+                url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{adsh_nodash}/{pdoc}"
+                raw_10k, _, _ = self.fetch_text_cached(
+                    identifier=f"emp_src_{adsh_nodash}_{pdoc}",
+                    url=url,
+                    headers=self._headers(),
+                    use_cache=use_cache,
+                    stats=stats,
+                    max_bytes=2_400_000,
+                )
+                if raw_10k:
+                    plain_10k = clean_html_to_text(raw_10k)
+                    emp_val = self._extract_employee_count(plain_10k)
+                break
+
+        self.cache.put(self.name, f"emp10k_{cik10}", emp_val, url=f"https://data.sec.gov/submissions/CIK{cik10}.json")
+        return emp_val
 
     def fetch(
         self,
@@ -128,6 +207,70 @@ class SecEdgarConnector(BaseConnector):
         forms = ",".join(self.config.get("forms", ["10-K", "10-Q"]))
         seen_ciks: set[str] = set()
         docs: list[RawDocument] = []
+
+        # 1. Cross-source enrichment: fetch latest 10-K for public ATS manufacturing companies
+        cross_targets = list(self.config.get("cross_source_ciks", []))
+        for tgt in cross_targets:
+            if len(docs) >= max_docs:
+                break
+            cik = str(tgt["cik"]).zfill(10)
+            t_dom = (tgt.get("domain") or "").lower().removeprefix("www.")
+            if target_domain and t_dom and target_domain.lower().removeprefix("www.") not in t_dom:
+                continue
+            if companies and not any(c.lower() in (tgt.get("company") or "").lower() for c in companies):
+                continue
+            meta = self._get_company_meta(cik, use_cache=use_cache, stats=stats)
+            recent = meta.get("recent") or {}
+            forms_r = recent.get("form") or []
+            adshs_r = recent.get("accessionNumber") or []
+            pdocs_r = recent.get("primaryDocument") or []
+            dates_r = recent.get("filingDate") or []
+            for idx, fm in enumerate(forms_r):
+                if fm in ("10-K", "10-K/A") and idx < len(adshs_r) and idx < len(pdocs_r):
+                    adsh_nd = adshs_r[idx].replace("-", "")
+                    pdoc = pdocs_r[idx]
+                    fdate = dates_r[idx] if idx < len(dates_r) else None
+                    f_url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{adsh_nd}/{pdoc}"
+                    raw_html, f_cached, f_ts = self.fetch_text_cached(
+                        identifier=f"cross10k_{adsh_nd}_{pdoc}",
+                        url=f_url,
+                        headers=self._headers(),
+                        use_cache=use_cache,
+                        stats=stats,
+                        max_bytes=1_500_000,
+                    )
+                    if raw_html:
+                        plain = clean_html_to_text(raw_html)
+                        emp_est = self._extract_employee_count(plain) or tgt.get("employees")
+                        excerpt = _extract_relevant_paragraphs(plain, self.SIGNAL_KEYWORDS, max_chars=7500)
+                        if len(excerpt) >= 80:
+                            seen_ciks.add(cik)
+                            comp_disp = tgt.get("company") or meta.get("name") or f"CIK {cik}"
+                            docs.append(
+                                RawDocument(
+                                    doc_id=f"sec_cross_{adsh_nd}_{pdoc}",
+                                    source_name=self.name,
+                                    source_type="sec_filing",
+                                    source_url=f_url,
+                                    company_raw=comp_disp,
+                                    domain_hint=tgt.get("domain") or meta.get("domain"),
+                                    location_raw=meta.get("location") or "United States",
+                                    title=f"{comp_disp} Form {fm} ({fdate or 'Recent'})",
+                                    text=excerpt,
+                                    published_at=fdate,
+                                    fetched_at=f_ts,
+                                    from_cache=f_cached,
+                                    metadata={
+                                        "cik": cik,
+                                        "sic": str(meta.get("sic") or tgt.get("sic") or ""),
+                                        "sic_description": meta.get("sic_description", ""),
+                                        "form": fm,
+                                        "tickers": meta.get("tickers", []),
+                                        "employee_estimate": emp_est,
+                                    },
+                                )
+                            )
+                    break
 
         for q in queries:
             if len(docs) >= max_docs:
@@ -191,21 +334,14 @@ class SecEdgarConnector(BaseConnector):
                     continue
 
                 plain = clean_html_to_text(raw_html)
-                emp_est = None
-                emp_m = re.search(
-                    r"(?i)(?:approximately|about|roughly|total\s+of|employed|had)\s+([\d,]{2,7})\s+(?:full[- ]time\s+)?employees",
-                    plain,
-                )
-                if emp_m:
-                    try:
-                        emp_est = int(emp_m.group(1).replace(",", ""))
-                    except Exception:
-                        emp_est = None
                 excerpt = _extract_relevant_paragraphs(plain, self.SIGNAL_KEYWORDS)
                 if len(excerpt) < 80:
                     continue
 
                 meta = self._get_company_meta(cik, use_cache=use_cache, stats=stats)
+                emp_est = self._extract_employee_count(plain)
+                if emp_est is None:
+                    emp_est = self._resolve_10k_employee_count(cik, meta, use_cache=use_cache, stats=stats)
                 company_name = meta.get("name") or raw_name
                 if target_domain and meta.get("domain"):
                     if target_domain.lower().removeprefix("www.") not in meta["domain"]:

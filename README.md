@@ -25,7 +25,9 @@ Signal Radar scans public manufacturing sources—ATS job boards, SEC EDGAR 10-K
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ 3. HYBRID SIGNAL DETECTION & STRICT GROUNDING (config/signals.yaml)         │
 │    • Fast Regex/Keyword Pass (Direct mentions)                              │
-│    • Hybrid Indirect Classifier (LLM w/ System Prompt + Local Semantic Pass)│
+│    • Hybrid Indirect Classifier:                                            │
+│        - External LLM w/ System Prompt (OpenAI / Gemini / Ollama) OR        │
+│        - Offline Neural Semantic Classifier (all-MiniLM-L6-v2 embeddings)   │
 │    • Cross-Posting Pattern Detector (>=3 planner roles or >=90d reposted)   │
 │    • Verbatim Quote Gate: rejects any match not word-for-word in raw text   │
 └───────────────────────────────────┬─────────────────────────────────────────┘
@@ -142,8 +144,8 @@ Configured in [`config/scoring.yaml`](config/scoring.yaml):
 
 ## 6. Cost per 100 Documents Processed
 Signal Radar tracks token counts with `tiktoken` (`cl100k_base`) and computes USD cost per run in `RunLog`:
-- **Default Hybrid-Local Mode (`local_semantic`, no API key required):** **$0.00 / 100 documents**. Direct regex + sentence-level indirect rules + cross-posting pattern detection run locally in ~0.3s per 100 documents.
-- **With LLM Indirect Classifier (`gpt-4o-mini` or `gemini-2.5-flash`):**
+- **Default Zero-API-Key Mode (`local_minilm_l6_v2`, offline neural embeddings + phrase rules):** **$0.00 / 100 documents**. Direct regex + sentence-level `all-MiniLM-L6-v2` cosine matching + cross-posting pattern detection run locally in ~1–2s per 100 documents.
+- **With External LLM Indirect Classifier (`gpt-4o-mini` or `gemini-2.5-flash`):**
   - Only candidate operational sentences (filtered via `_select_candidate_excerpt`, capped at `3,800` chars ≈ `850` input tokens + ~`280` system/catalog tokens = `~1,130` input tokens and `~140` output tokens per document; non-ops postings are skipped).
   - Across 100 documents (assuming ~65% pass operational pre-filtering = 65 LLM calls):
     - Input: `65 × 1,130 = 73,450 tokens` (`$0.011` at `$0.15/1M`)
@@ -152,17 +154,18 @@ Signal Radar tracks token counts with `tiktoken` (`cl100k_base`) and computes US
 
 ---
 
-## 7. Evaluation Summary
+## 7. Evaluation Summary & Sample Run
 See [`EVALUATION.md`](EVALUATION.md) for the full 48-document benchmark breakdown:
-- **Direct Matches:** Precision **100.0%**, Recall **96.2%**, F1 **98.0%**
-- **Indirect Matches:** Precision **90.3%**, Recall **90.3%**, F1 **90.3%**
+- **Direct Matches:** Precision **100.0%**, Recall **96.2%**, F1 **98.0%** (`TP=25, FP=0, FN=1`)
+- **Indirect Matches (`local_minilm_l6_v2` + rules):** Precision **85.3%**, Recall **93.5%**, F1 **89.2%** (`TP=29, FP=5, FN=2`)
+- **Overall:** Precision **91.5%**, Recall **94.7%**, F1 **93.1%**
 - **Negative Clean Pass Rate:** **13/13 (100.0%)**
-- Includes 4 honest failure analyses (`eval_12`, `eval_21`, `eval_32`, `eval_47`).
+- **Committed Sample Run (`outputs/sample_run_companies.csv`):** **46 ranked US manufacturing companies** (**44 with `Very high` or `High` signals**), including multi-source confirmation (`job_posting` + `sec_filing` Form 10-K) for `Rocket Lab` and 10-K employee verification across public filers.
 
 ---
 
-## 8. Limitations & Terms-of-Use / `robots.txt` Compliance
+## 8. Terms-of-Use, `robots.txt` & Design Tradeoffs
 - **Public APIs & `robots.txt` Enforcement:** Every HTTP request passes through `RobotsChecker` (`backend/cache.py`). We intentionally **do not scrape LinkedIn** or any gated/login-walled site. When testing Google News RSS (`/rss/search`), our `RobotsChecker` detected `Disallow: /` in `news.google.com/robots.txt`, so we replaced it with **Manufacturing Dive** and **Supply Chain Dive** public RSS feeds (`/feeds/news/` explicitly allowed in `robots.txt`).
-- **SEC EDGAR:** Uses official `efts.sec.gov`, `data.sec.gov/submissions/`, and `www.sec.gov/Archives/edgar/data` (explicitly allowed in SEC `robots.txt`) with a descriptive `User-Agent` and `<= 5 req/s` rate limit. To keep scans fast, SEC filings are capped at 350 KB/filing and 35 filings per scan, meaning mentions appearing deep in late footnotes of multi-MB 10-K filings may be missed.
-- **ATS Discovery Scope:** Greenhouse, Ashby, and Lever expose per-company public board endpoints rather than a global search index, so board slugs are configured in `config/sources.yaml` (with single-company domain lookup supported). Employee counts for private ATS companies are curated estimates in `sources.yaml` unless enriched via external firmographic APIs.
-- **Local Semantic vs. LLM Indirect Recall:** Without an LLM API key, colloquial paraphrases (e.g., *"morning parts crunch"* or *"dig through email chains to trace exposed shop orders"*) have lower recall than `gpt-4o-mini` / `gemini-2.5-flash`. Adding an API key in `.env` immediately activates the hybrid LLM classifier with strict verbatim quote verification.
+- **SEC EDGAR:** Uses official `efts.sec.gov`, `data.sec.gov/submissions/`, and `www.sec.gov/Archives/edgar/data` (explicitly allowed in SEC `robots.txt`) with a descriptive `User-Agent` and `<= 5 req/s` rate limit. `SecEdgarConnector` ranks paragraphs by supply-chain signal density, filters Safe Harbor & Exhibit 10 boilerplate, resolves 10-K employee headcounts via `submissions["filings"]["recent"]`, and enriches public ATS companies via `cross_source_ciks`.
+- **ATS Discovery Scope:** Greenhouse, Ashby, and Lever expose per-company public board endpoints rather than a global search index, so board slugs are configured in `config/sources.yaml` (with single-company domain lookup supported via `/api/lookup`).
+- **Configurable Unknown-Size Policy:** A few smaller/specialized SEC filers that omit numeric headcount in Item 1 remain tagged `icp_status="unverified_size"` when `allow_unknown_employees: true` in `config/icp.yaml` (set to `false` for strict headcount-verified-only runs).

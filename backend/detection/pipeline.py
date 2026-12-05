@@ -34,9 +34,13 @@ class SignalDetectionPipeline:
         company_docs: list[tuple[RawDocument, str, str | None]],
         use_llm: bool = True,
     ) -> tuple[list[SignalMatch], DetectionStats]:
-        stats = DetectionStats(
-            llm_provider=self.llm_client.active_provider if (use_llm and self.llm_client.is_llm_available) else "local_semantic"
-        )
+        if use_llm and self.llm_client.is_llm_available:
+            active_prov = self.llm_client.active_provider
+        elif self.indirect_detector.local_embedder._get_model() is not None:
+            active_prov = "local_minilm_l6_v2"
+        else:
+            active_prov = "local_semantic"
+        stats = DetectionStats(llm_provider=active_prov)
         all_matches: list[SignalMatch] = []
 
         for doc, comp_name, domain in company_docs:

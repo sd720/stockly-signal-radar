@@ -12,22 +12,22 @@
     "f1": 0.9804
   },
   "indirect_metrics": {
-    "tp": 28,
-    "fp": 3,
-    "fn": 3,
-    "precision": 0.9032,
-    "recall": 0.9032,
-    "f1": 0.9032
+    "tp": 29,
+    "fp": 5,
+    "fn": 2,
+    "precision": 0.8529,
+    "recall": 0.9355,
+    "f1": 0.8923
   },
   "overall_metrics": {
-    "tp": 53,
-    "fp": 3,
-    "fn": 4,
-    "precision": 0.9464,
-    "recall": 0.9298,
-    "f1": 0.9381
+    "tp": 54,
+    "fp": 5,
+    "fn": 3,
+    "precision": 0.9153,
+    "recall": 0.9474,
+    "f1": 0.931
   },
-  "failure_cases_count": 4,
+  "failure_cases_count": 6,
   "failure_cases": [
     {
       "doc_id": "eval_12",
@@ -109,6 +109,51 @@
       "note": ""
     },
     {
+      "doc_id": "eval_24",
+      "company": "Pacific Composite Structures",
+      "title": "Master Scheduler",
+      "text_excerpt": "Pacific manufactures carbon-fiber wing spars. You will adapt shop floor schedules in real time when late materials or rush customer orders disrupt the plan and flag discrepancies between supplier committed ship dates and",
+      "icp_status": "matched",
+      "expected": [
+        {
+          "signal_id": "frequent_production_schedule_revisions",
+          "match_type": "indirect"
+        },
+        {
+          "signal_id": "confirmed_dates_differ_from_requested_dates",
+          "match_type": "indirect"
+        }
+      ],
+      "predicted": [
+        {
+          "signal_id": "confirmed_dates_differ_from_requested_dates",
+          "match_type": "indirect",
+          "quote": "You will adapt shop floor schedules in real time when late materials or rush customer orders disrupt the plan and flag discrepancies between supplier committed ship dates and MRP need-by dates.",
+          "confidence": 0.85
+        },
+        {
+          "signal_id": "frequent_production_schedule_revisions",
+          "match_type": "indirect",
+          "quote": "You will adapt shop floor schedules in real time when late materials or rush customer orders disrupt the plan and flag discrepancies between supplier committed ship dates and MRP need-by dates.",
+          "confidence": 0.84
+        },
+        {
+          "signal_id": "supplier_delays_require_manual_investigation",
+          "match_type": "indirect",
+          "quote": "You will adapt shop floor schedules in real time when late materials or rush customer orders disrupt the plan and flag discrepancies between supplier committed ship dates and MRP need-by dates.",
+          "confidence": 0.68
+        }
+      ],
+      "false_positives": [
+        [
+          "supplier_delays_require_manual_investigation",
+          "indirect"
+        ]
+      ],
+      "false_negatives": [],
+      "note": ""
+    },
+    {
       "doc_id": "eval_32",
       "company": "Sovereign Defense Mfg",
       "title": "Supply Chain Operations Lead",
@@ -130,6 +175,12 @@
           "match_type": "indirect",
           "quote": "When suppliers push out dock dates, our planners currently have to dig through email chains and manually trace which downstream shop orders are exposed, while keeping emergency air cargo on standby for late fasteners.",
           "confidence": 0.85
+        },
+        {
+          "signal_id": "supplier_delays_require_manual_investigation",
+          "match_type": "indirect",
+          "quote": "When suppliers push out dock dates, our planners currently have to dig through email chains and manually trace which downstream shop orders are exposed, while keeping emergency air cargo on standby for late fasteners.",
+          "confidence": 0.63
         }
       ],
       "false_positives": [
@@ -142,13 +193,44 @@
         [
           "emergency_purchases_expediting",
           "indirect"
-        ],
+        ]
+      ],
+      "note": "Hard paraphrased indirect phrasing without standard 'past-due POs' or 'premium freight' keywords."
+    },
+    {
+      "doc_id": "eval_34",
+      "company": "Valence Motion Systems",
+      "title": "Procurement Specialist",
+      "text_excerpt": "Valence builds servo actuators. Continuously update ERP delivery dates based on vendor acknowledgement exceptions and audit supplier order confirmations against MRP due dates.",
+      "icp_status": "matched",
+      "expected": [
+        {
+          "signal_id": "confirmed_dates_differ_from_requested_dates",
+          "match_type": "indirect"
+        }
+      ],
+      "predicted": [
+        {
+          "signal_id": "confirmed_dates_differ_from_requested_dates",
+          "match_type": "indirect",
+          "quote": "Continuously update ERP delivery dates based on vendor acknowledgement exceptions and audit supplier order confirmations against MRP due dates.",
+          "confidence": 0.85
+        },
+        {
+          "signal_id": "supplier_delays_require_manual_investigation",
+          "match_type": "indirect",
+          "quote": "Continuously update ERP delivery dates based on vendor acknowledgement exceptions and audit supplier order confirmations against MRP due dates.",
+          "confidence": 0.65
+        }
+      ],
+      "false_positives": [
         [
           "supplier_delays_require_manual_investigation",
           "indirect"
         ]
       ],
-      "note": "Hard paraphrased indirect phrasing without standard 'past-due POs' or 'premium freight' keywords."
+      "false_negatives": [],
+      "note": ""
     },
     {
       "doc_id": "eval_47",
@@ -350,8 +432,8 @@
       "doc_id": "eval_24",
       "icp_status": "matched",
       "expected_count": 2,
-      "predicted_count": 2,
-      "exact_match": true
+      "predicted_count": 3,
+      "exact_match": false
     },
     {
       "doc_id": "eval_25",
@@ -406,7 +488,7 @@
       "doc_id": "eval_32",
       "icp_status": "matched",
       "expected_count": 2,
-      "predicted_count": 1,
+      "predicted_count": 2,
       "exact_match": false
     },
     {
@@ -420,8 +502,8 @@
       "doc_id": "eval_34",
       "icp_status": "matched",
       "expected_count": 1,
-      "predicted_count": 1,
-      "exact_match": true
+      "predicted_count": 2,
+      "exact_match": false
     },
     {
       "doc_id": "eval_35",

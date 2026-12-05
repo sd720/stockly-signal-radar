@@ -35,6 +35,7 @@ def canonicalize_company_name(name: str) -> str:
         return ""
     s = name.lower().strip()
     s = re.sub(r"[,\.\'\"()\[\]/&]+", " ", s)
+    s = s.replace("proto labs", "protolabs")
     tokens = [t for t in s.split() if t]
     expanded = [ABBREV_MAP.get(t, t) for t in tokens]
     cleaned = [t for t in expanded if t not in LEGAL_SUFFIXES]

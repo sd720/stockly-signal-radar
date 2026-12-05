@@ -15,13 +15,13 @@ Each document passes through the exact production pipeline:
 3. Direct regex pass + Indirect semantic classifier + strict verbatim quote verification (`"No quote, no signal"`)
 
 ## 2. Quantitative Results (Direct vs. Indirect)
-Measured by running `python scripts/evaluate.py`:
+Measured by running `python scripts/evaluate.py` (with offline `all-MiniLM-L6-v2` semantic embeddings active):
 
 | Segment | TP | FP | FN | Precision | Recall | F1 |
 |---|---:|---:|---:|---:|---:|---:|
 | **Direct Matches** | 25 | 0 | 1 | **100.0%** | **96.2%** | **98.0%** |
-| **Indirect Matches** | 28 | 3 | 3 | **90.3%** | **90.3%** | **90.3%** |
-| **Overall** | 53 | 3 | 4 | **94.6%** | **93.0%** | **93.8%** |
+| **Indirect Matches** | 29 | 5 | 2 | **85.3%** | **93.5%** | **89.2%** |
+| **Overall** | 54 | 5 | 3 | **91.5%** | **94.7%** | **93.1%** |
 
 - **Negative Document Clean Pass Rate:** **13 / 13 (100.0%)** — zero false positives from non-manufacturing buzzwords, unresolved staffing agencies, non-US companies, or routine manufacturing postings.
 - **Quote Grounding Verification:** 100% of reported signals contain exact word-for-word substrings from the source document.
@@ -42,12 +42,13 @@ Measured by running `python scripts/evaluate.py`:
 - **Why it got it wrong:** Notice the word `"monthly"` appeared at the very end of the sentence after `"in the ERP"`, whereas our direct regex expected `"monthly"` immediately after `"safety stock and lead times"` or `"in the ERP"`. As a result, the direct regex missed it and the indirect classifier picked up `"maintain/update safety stock ... in ERP"`.
 - **Mitigation:** Broaden direct regex distance between parameter nouns and cadence adverbs (`periodically|monthly|quarterly`) inside the same clause, while noting that in production both still identify the right company and signal.
 
-### Failure Case 3: Novel Paraphrasing Without Anchoring Terms (`eval_32` — Sovereign Defense Mfg)
-- **Source Text:** *"When suppliers push out dock dates, our planners currently have to dig through email chains and manually trace which downstream shop orders are exposed, while keeping emergency air cargo on standby for late fasteners."*
-- **Expected:** `supplier_delays_require_manual_investigation` (indirect) + `emergency_purchases_expediting` (indirect)
-- **Predicted:** `confirmed_dates_differ_from_requested_dates` (indirect — **False Positive**), missed both expected indirect signals (**2 False Negatives**).
-- **Why it got it wrong:** In local-semantic fallback mode (without an external LLM API key), `"push out"` + `"dock dates"` triggered `confirmed_dates_differ_from_requested_dates`, while `"dig through email chains and manually trace which downstream shop orders are exposed"` and `"emergency air cargo on standby"` didn't match exact dictionary phrases like `"past-due POs"` or `"premium freight"`.
-- **Mitigation:** This is precisely why a **hybrid LLM indirect pass** (`OPENAI_API_KEY` or `GEMINI_API_KEY`) is supported: an LLM recognizes `"dig through email chains ... trace which downstream shop orders are exposed"` and `"emergency air cargo"` effortlessly while our verbatim quote verifier prevents hallucinated evidence.
+### Failure Case 3: Semantic Overlap on Paraphrased Supplier Workflows (`eval_32` & `eval_34`)
+- **Source Text (`eval_32` — Sovereign Defense Mfg):** *"When suppliers push out dock dates, our planners currently have to dig through email chains and manually trace which downstream shop orders are exposed, while keeping emergency air cargo on standby for late fasteners."*
+- **Expected (`eval_32`):** `supplier_delays_require_manual_investigation` (indirect) + `emergency_purchases_expediting` (indirect)
+- **Predicted (`eval_32`):** `supplier_delays_require_manual_investigation` (indirect — **caught by `all-MiniLM-L6-v2` embeddings!**) + `confirmed_dates_differ_from_requested_dates` (indirect FP); missed `emergency_purchases_expediting` (indirect FN).
+- **Source Text (`eval_34` — Valence Motion Systems):** *"Continuously update ERP delivery dates based on vendor acknowledgement exceptions and audit supplier order confirmations against MRP due dates."* -> `confirmed_dates_differ_from_requested_dates` (TP) + `supplier_delays_require_manual_investigation` (indirect FP).
+- **Why it got it wrong:** Adding `all-MiniLM-L6-v2` embeddings raised indirect recall to **93.5%** (catching `eval_32`'s paraphrased order-impact investigation without exact keywords), at the cost of occasional semantic spillover between closely related supplier-tracking concepts (`confirmed_dates_differ...` vs `supplier_delays_require_manual_investigation`).
+- **Mitigation:** Tune per-signal embedding similarity thresholds or enable an external LLM classifier (`OPENAI_API_KEY` / `GEMINI_API_KEY`) for final disambiguation while keeping verbatim quote verification.
 
 ### Failure Case 4: Negation Awareness & Colloquial Phrasing (`eval_47` — Vector CNC Systems)
 - **Source Text:** *"Note: we are migrating to Epicor next quarter and currently keep safety buffers flat year-round rather than reviewing them, while our planners still juggle a daily morning parts crunch before the floor shift starts."*
