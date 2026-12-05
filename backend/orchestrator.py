@@ -63,7 +63,8 @@ class SignalRadarOrchestrator:
 
         connectors = self._build_connectors(sources_cfg)
         all_docs: list[RawDocument] = []
-        seen_before = self.storage.load_seen_doc_ids() if (req.only_new or req.mode == "scheduled_incremental") else set()
+        existing_seen = self.storage.load_seen_doc_ids()
+        seen_before = existing_seen if (req.only_new or req.mode == "scheduled_incremental") else set()
 
         for src_name in req.sources:
             conn = connectors.get(src_name)
@@ -93,12 +94,12 @@ class SignalRadarOrchestrator:
             run_log.documents_new = len(new_docs)
             docs_to_process = new_docs
         else:
-            run_log.documents_new = len([d for d in all_docs if d.doc_id not in seen_before])
+            run_log.documents_new = len([d for d in all_docs if d.doc_id not in existing_seen])
             docs_to_process = all_docs
 
-        # Update seen docs store
+        # Update seen docs store without clobbering prior scans
         if all_docs:
-            self.storage.save_seen_doc_ids(seen_before | {d.doc_id for d in all_docs})
+            self.storage.save_seen_doc_ids(existing_seen | {d.doc_id for d in all_docs})
 
         # Company resolution + staffing agency filtering
         resolver = CompanyResolverAndFilter(icp_cfg)

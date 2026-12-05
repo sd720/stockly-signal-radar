@@ -165,7 +165,10 @@ class CompanyResolverAndFilter:
 
         # Pick best representative location (prefer US location if company has multiple postings)
         locations = [d.location_raw for d in docs if d.location_raw]
+        board_locs = [str(d.metadata.get("board_location")) for d in docs if d.metadata.get("board_location")]
         us_locs = [loc for loc in locations if self.is_us_location(loc)]
+        if not us_locs and board_locs:
+            us_locs = [loc for loc in board_locs if self.is_us_location(loc)]
         best_loc = us_locs[0] if us_locs else (locations[0] if locations else "United States")
 
         # 1. Exclusion check (staffing, healthcare providers, pure fintech/SaaS/retail)

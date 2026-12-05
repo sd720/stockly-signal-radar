@@ -125,10 +125,10 @@ def _build_local_indirect_rules() -> dict[str, list[tuple[Callable[[str], bool],
         ],
         "increasing_product_variety": [
             (
-                lambda s: _has_any(s, ["engineering change order", "ecos", "configurable bill", "multi-level bom", "new product introduction", "npi", "configure-to-order", "product mix", "sku"])
-                and _has_any(s, ["bom", "sku", "skus", "product line", "product variety", "custom configuration", "shorter product lifecycle", "expanding", "scaling", "thousands of active"]),
+                lambda s: _has_any(s, ["engineering change order", "ecos", "configurable bill", "multi-level bom", "configure-to-order", "product mix", "product variety", "sku proliferation"])
+                and _has_any(s, ["bom", "sku", "skus", "product line", "product variety", "custom configuration", "shorter product lifecycle", "expanding", "scaling", "thousands of active", "complex"]),
                 0.81,
-                "Scaling multi-level BOMs, ECOs, and NPIs reflects rising product variety and planning complexity.",
+                "Scaling multi-level BOMs, ECOs, and configurable product mix reflects rising product variety and planning complexity.",
             ),
         ],
         "difficulty_hiring_experienced_planners": [
@@ -315,9 +315,10 @@ class IndirectSignalDetector:
         now_dt = now or datetime.now(timezone.utc)
         planner_title_rx = re.compile(
             r"(?i)\b(material\s+planner|production\s+planner|supply\s+planner|demand\s+planner|"
-            r"master\s+scheduler|supply\s+chain\s+planner|inventory\s+planner|"
-            r"sr\.?\s+buyer|senior\s+buyer|global\s+supply\s+manager|manufacturing\s+scheduler)\b"
+            r"master\s+scheduler|master\s+planner|supply\s+chain\s+planner|inventory\s+planner|"
+            r"manufacturing\s+scheduler|material\s+expedit\w*|buyer\s*/\s*planner)\b"
         )
+        exclude_title_rx = re.compile(r"(?i)\b(indirect|capex|intern|software|it\s|facilities|maintenance)\b")
 
         planner_docs: list[tuple[RawDocument, str, Optional[str]]] = []
         aged_90_doc: Optional[tuple[RawDocument, str, Optional[str], int]] = None
@@ -325,7 +326,7 @@ class IndirectSignalDetector:
         for doc, comp_name, dom in company_docs:
             if doc.source_type != "job_posting":
                 continue
-            if planner_title_rx.search(doc.title):
+            if planner_title_rx.search(doc.title) and not exclude_title_rx.search(doc.title):
                 planner_docs.append((doc, comp_name, dom))
                 pub_str = (doc.metadata.get("first_published") or doc.published_at or "")[:10]
                 if pub_str:

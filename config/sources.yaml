@@ -249,7 +249,7 @@ sec_edgar:
   enabled: true
   user_agent: "StocklySignalRadar/1.0 (gtm-research@analytos.ai)"
   rate_limit_rps: 5.0
-  max_filings_per_scan: 55
+  max_filings_per_scan: 85
   forms: ["10-K", "10-Q"]
   queries:
     - '"material shortages" OR "component shortages"'

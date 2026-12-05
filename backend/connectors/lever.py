@@ -32,7 +32,11 @@ class LeverConnector(BaseConnector):
             return []
 
         docs: list[RawDocument] = []
-        relevant = [j for j in payload if self.is_supply_chain_relevant(j.get("text", ""), query)][:18]
+        relevant = sorted(
+            [j for j in payload if self.is_supply_chain_relevant(j.get("text", ""), query)],
+            key=lambda j: self.supply_chain_priority(j.get("text", ""), query),
+            reverse=True,
+        )[:25]
         others = [j for j in payload if j not in relevant][:2]
         for job in relevant + others:
             title = (job.get("text") or "").strip()
@@ -75,6 +79,7 @@ class LeverConnector(BaseConnector):
                     from_cache=from_cache,
                     metadata={
                         "board_slug": slug,
+                        "board_location": board.get("location"),
                         "naics": board.get("naics"),
                         "employee_estimate": board.get("employees"),
                         "department": cats.get("department"),

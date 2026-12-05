@@ -10,13 +10,31 @@ from backend.connectors.base import BaseConnector, clean_html_to_text
 from backend.models import RawDocument, SourceRunStats
 
 
+BOILERPLATE_PHRASES = [
+    "forward-looking statements",
+    "private securities litigation",
+    "readers are cautioned",
+    "safe harbor",
+    "any statements concerning",
+    "words such as \"anticipate",
+    "cautionary statement",
+    "could cause actual results to differ materially",
+    "as defined herein",
+    "performance objectives may be based",
+    "incentive compensation plan",
+    "bonus plan",
+]
+
+
 def _extract_relevant_paragraphs(text: str, keywords: list[str], max_chars: int = 5500) -> str:
-    """Keep paragraphs from long 10-K/10-Q filings that contain supply-chain/inventory keywords."""
-    paragraphs = [p.strip() for p in re.split(r"\n+", text) if len(p.strip()) >= 40]
+    """Keep substantive operational paragraphs from 10-K/10-Q filings, skipping Safe Harbor boilerplate."""
+    paragraphs = [p.strip() for p in re.split(r"\n+", text) if len(p.strip()) >= 50]
     matched: list[str] = []
     seen: set[str] = set()
     for p in paragraphs:
         pl = p.lower()
+        if any(bp in pl for bp in BOILERPLATE_PHRASES):
+            continue
         if any(kw in pl for kw in keywords):
             if p not in seen:
                 seen.add(p)
@@ -25,7 +43,8 @@ def _extract_relevant_paragraphs(text: str, keywords: list[str], max_chars: int 
             break
     if matched:
         return "\n".join(matched)
-    return "\n".join(paragraphs[:12])[:max_chars]
+    substantive = [p for p in paragraphs if not any(bp in p.lower() for bp in BOILERPLATE_PHRASES)]
+    return "\n".join(substantive[:12])[:max_chars]
 
 
 class SecEdgarConnector(BaseConnector):
@@ -94,8 +113,8 @@ class SecEdgarConnector(BaseConnector):
         if not self.config.get("enabled", True):
             return [], stats
 
-        # Cap SEC filing downloads per scan to stay polite and fast (~35 distinct issuers)
-        max_docs = min(max_docs, int(self.config.get("max_filings_per_scan", 35)))
+        # Cap SEC filing downloads per scan to stay polite and fast
+        max_docs = min(max_docs, int(self.config.get("max_filings_per_scan", 75)))
 
         queries = list(self.config.get("queries", []))
         if query:
@@ -172,6 +191,16 @@ class SecEdgarConnector(BaseConnector):
                     continue
 
                 plain = clean_html_to_text(raw_html)
+                emp_est = None
+                emp_m = re.search(
+                    r"(?i)(?:approximately|about|roughly|total\s+of|employed|had)\s+([\d,]{2,7})\s+(?:full[- ]time\s+)?employees",
+                    plain,
+                )
+                if emp_m:
+                    try:
+                        emp_est = int(emp_m.group(1).replace(",", ""))
+                    except Exception:
+                        emp_est = None
                 excerpt = _extract_relevant_paragraphs(plain, self.SIGNAL_KEYWORDS)
                 if len(excerpt) < 80:
                     continue
@@ -205,6 +234,7 @@ class SecEdgarConnector(BaseConnector):
                             "sic_description": meta.get("sic_description", ""),
                             "form": form_type,
                             "tickers": meta.get("tickers", []),
+                            "employee_estimate": emp_est,
                         },
                     )
                 )

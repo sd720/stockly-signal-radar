@@ -32,8 +32,11 @@ class GreenhouseConnector(BaseConnector):
 
         docs: list[RawDocument] = []
         jobs = payload.get("jobs", [])
-        # Prioritize supply-chain / ops roles first (cap per board so all companies get scanned fairly)
-        relevant_jobs = [j for j in jobs if self.is_supply_chain_relevant(j.get("title", ""), query)][:18]
+        relevant_jobs = sorted(
+            [j for j in jobs if self.is_supply_chain_relevant(j.get("title", ""), query)],
+            key=lambda j: self.supply_chain_priority(j.get("title", ""), query),
+            reverse=True,
+        )[:25]
         other_jobs = [j for j in jobs if j not in relevant_jobs][:2]
         for job in relevant_jobs + other_jobs:
             title = job.get("title", "").strip()
@@ -60,6 +63,7 @@ class GreenhouseConnector(BaseConnector):
                     from_cache=from_cache,
                     metadata={
                         "board_slug": slug,
+                        "board_location": board.get("location"),
                         "naics": board.get("naics"),
                         "employee_estimate": board.get("employees"),
                         "first_published": first_pub,

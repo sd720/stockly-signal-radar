@@ -25,3 +25,18 @@ def test_evaluation_endpoint():
     data = r.json()
     assert data["available"] is True
     assert data["total_documents"] >= 40
+
+
+def test_sample_companies_and_exports_available():
+    r = client.get("/api/companies")
+    assert r.status_code == 200
+    data = r.json()
+    assert len(data["companies"]) >= 25
+
+    csv_comp = client.get("/api/export/companies.csv")
+    assert csv_comp.status_code == 200
+    assert "Rocket Lab" in csv_comp.text or len(csv_comp.text.splitlines()) >= 26
+
+    csv_sig = client.get("/api/export/signals.csv")
+    assert csv_sig.status_code == 200
+    assert "evidence_quote" in csv_sig.text.splitlines()[0]

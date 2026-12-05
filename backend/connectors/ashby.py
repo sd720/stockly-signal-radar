@@ -32,7 +32,11 @@ class AshbyConnector(BaseConnector):
 
         docs: list[RawDocument] = []
         jobs = payload.get("jobs", [])
-        relevant = [j for j in jobs if self.is_supply_chain_relevant(j.get("title", ""), query)][:18]
+        relevant = sorted(
+            [j for j in jobs if self.is_supply_chain_relevant(j.get("title", ""), query)],
+            key=lambda j: self.supply_chain_priority(j.get("title", ""), query),
+            reverse=True,
+        )[:25]
         others = [j for j in jobs if j not in relevant][:2]
         for job in relevant + others:
             title = (job.get("title") or "").strip()
@@ -58,6 +62,7 @@ class AshbyConnector(BaseConnector):
                     from_cache=from_cache,
                     metadata={
                         "board_slug": slug,
+                        "board_location": board.get("location"),
                         "naics": board.get("naics"),
                         "employee_estimate": board.get("employees"),
                         "department": job.get("department"),

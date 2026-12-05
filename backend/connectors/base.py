@@ -176,24 +176,29 @@ class BaseConnector(ABC):
         return True
 
     @staticmethod
-    def is_supply_chain_relevant(title: str, query: Optional[str] = None) -> bool:
-        """Keep operations/supply-chain/manufacturing-planning/ERP jobs so we scan high-signal postings cleanly."""
+    def supply_chain_priority(title: str, query: Optional[str] = None) -> int:
+        """Score job titles so high-signal planner/materials/inventory roles are scanned before generic ops."""
         t = title.lower()
-        supply_kws = [
-            "supply", "material", "planner", "planning", "buyer", "purchasing",
-            "procurement", "inventory", "kanban", "pfep", "production control",
-            "scheduler", "scheduling", "mrp", "erp", "logistics", "warehouse",
-            "operations", "manufacturing", "plant", "s&op", "siop", "vendor",
-            "supplier", "sourcing", "expedit", "fulfillment", "distribution",
-            "continuous improvement", "lean", "sap", "netsuite", "epicor",
-        ]
-        if any(kw in t for kw in supply_kws):
-            return True
+        tier1 = ["planner", "expedit", "kanban", "pfep", "material control", "inventory", "master schedul", "mrp", "buyer"]
+        tier2 = ["supply chain", "material", "procurement", "purchasing", "production control", "scheduler", "erp", "s&op", "siop", "sourcing"]
+        tier3 = ["logistics", "warehouse", "operations", "manufacturing", "plant", "vendor", "supplier", "continuous improvement", "lean", "sap", "netsuite", "epicor", "fulfillment"]
+        score = 0
+        if any(w in t for w in tier1):
+            score += 30
+        if any(w in t for w in tier2):
+            score += 20
+        if any(w in t for w in tier3):
+            score += 10
         if query:
             q_terms = [w.strip().lower() for w in re.split(r"[\s,]+", query) if len(w.strip()) > 2]
             if any(w in t for w in q_terms):
-                return True
-        return False
+                score += 25
+        return score
+
+    @staticmethod
+    def is_supply_chain_relevant(title: str, query: Optional[str] = None) -> bool:
+        """Keep operations/supply-chain/manufacturing-planning/ERP jobs so we scan high-signal postings cleanly."""
+        return BaseConnector.supply_chain_priority(title, query) > 0
 
     @abstractmethod
     def fetch(
